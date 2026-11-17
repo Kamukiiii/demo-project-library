@@ -5,6 +5,7 @@
 | Demo | 说明 | 本地运行 |
 | --- | --- | --- |
 | [WakeSprint](./WakeSprint-demo/) | 防赖床闹钟交互原型 | 进入 `WakeSprint-demo` 后运行 `python -m http.server 4180`，打开 `http://localhost:4180/` |
+| [定位1](./定位1/) | 原 `location1` 静态交互 Demo | 进入 `定位1` 后运行 `python -m http.server 3003 --bind 127.0.0.1`，打开 `http://127.0.0.1:3003/` |
 | [定位2](./定位2/) | 原 `定位0303` 项目 | 进入 `定位2` 后运行 `npm ci`、`npm run dev`，打开 `http://localhost:3000/` |
 | [定位3](./定位3/) | 原 `定位0303-副本` 项目 | 进入 `定位3` 后运行 `npm ci`、`npm run dev`，打开 `http://localhost:3000/` |
 

@@ -1,0 +1,1829 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>location1</title>
+    <link rel="stylesheet" href="./styles.css?v=20261023-blue-theme-permission" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="phone-screen" aria-label="Location1 Home">
+        <img class="map-layer map-layer-back" src="./assets/map-base.svg" alt="" />
+        <img class="map-layer map-layer-front" src="./assets/map-overlay.svg" alt="" />
+
+        <header class="status-bar" aria-hidden="true">
+          <div class="status-left">
+            <img class="status-signal" src="./assets/status-signal.svg" alt="" />
+            <span class="status-time">5:18</span>
+          </div>
+          <span class="status-battery"></span>
+        </header>
+
+        <div class="home-action-stack">
+          <button class="stack-btn stack-btn-layers" id="layersBtn" type="button" aria-label="Layers">
+            <img src="./assets/apk/ic_home_layers.png" alt="" />
+          </button>
+          <button class="stack-btn" id="homeCenterBtn" type="button" aria-label="Crosshair">
+            <img src="./assets/apk/ic_home_location.png" alt="" />
+          </button>
+          <button class="stack-btn" id="homeHelpBtn" type="button" aria-label="Help">
+            <img src="./assets/apk/ic_home_help.png" alt="" />
+          </button>
+          <button class="stack-btn stack-btn-sos" id="sosBtn" type="button" aria-label="SOS">SOS</button>
+        </div>
+
+        <button class="ad-badge" id="homePremiumBtn" type="button" aria-label="Ad shortcut">
+          <img src="./assets/apk/ic_home_vip_icon.png" alt="" />
+        </button>
+
+        <section class="cards">
+          <button class="location-card card" id="locationCardBtn" type="button" aria-label="Phone number location">
+            <span class="phone-country-code">+86</span>
+            <span class="phone-country-chevron" aria-hidden="true"></span>
+            <span class="phone-search-icon" aria-hidden="true"></span>
+            <span class="card-title">Search by phone number</span>
+            <span class="phone-search-action">Search</span>
+          </button>
+
+          <section class="permission-card card" id="permissionCard">
+            <div class="permission-head">
+              <h2>Necessary Permissions</h2>
+              <button class="permission-close" type="button" aria-label="Close permissions">
+                <img src="./assets/apk/ic_close_white_icon.png" alt="" />
+              </button>
+            </div>
+            <p>If the app is not working, please check and grant full permissions.</p>
+            <button class="permission-cta" type="button" aria-label="Continue">
+              <img
+                class="permission-cta-art"
+                src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='44' viewBox='0 0 300 44'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='150' y1='0' x2='150' y2='44' gradientUnits='userSpaceOnUse'%3E%3Cstop stop-color='%2360A5FA'/%3E%3Cstop offset='1' stop-color='%233B82F6'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='300' height='44' rx='12' fill='white'/%3E%3Ctext x='150' y='27' text-anchor='middle' font-family='Arial, sans-serif' font-size='16' font-weight='700' fill='url(%23g)'%3EContinue%3C/text%3E%3C/svg%3E"
+                alt=""
+              />
+              <span>Continue</span>
+            </button>
+          </section>
+        </section>
+
+        <button class="fab" id="homeFabBtn" type="button" aria-label="Add">
+          <img src="./assets/apk/ic_main_add.png" alt="" />
+        </button>
+
+        <section class="friend-home-ui" id="friendHomeUi" hidden aria-label="Connected family home">
+          <button class="friend-map-marker" id="friendMapMarker" type="button" hidden aria-label="Selected friend on map">SM</button>
+
+          <button class="friend-location-card" id="friendLocationCard" type="button" hidden aria-label="Latest family location">
+            <div class="friend-location-head">
+              <span>09-28 12:19</span>
+              <span class="friend-location-battery">
+                <img src="./assets/apk/ic_battery_high.png" alt="" />
+                <em>100%</em>
+              </span>
+            </div>
+            <p>268 Paiwei Rd, Tai JiangQu, Fu Zhou Shi, Fu JianSheng, China, 350009</p>
+          </button>
+
+          <div class="friend-mini-dock" id="friendMiniDock">
+            <button class="friend-mini-add" id="friendMiniAddBtn" type="button" aria-label="Add friend">+</button>
+            <button class="friend-mini-chip" id="friendMiniPrimaryChip" type="button" aria-label="Open family panel">SM</button>
+          </div>
+
+          <section class="friend-expanded-dock" id="friendExpandedDock" hidden>
+            <div class="friend-expanded-row" id="friendExpandedRow"></div>
+          </section>
+        </section>
+
+        <nav class="bottom-nav" aria-label="Bottom tabs">
+          <button class="nav-item is-active" id="homeLocationTabBtn" type="button" aria-label="Location">
+            <img src="./assets/apk/ic_menu_location_selected.png" alt="" />
+            <span>Location</span>
+          </button>
+          <button class="nav-item" id="homeZoneTabBtn" type="button" aria-label="Zone">
+            <img src="./assets/apk/ic_menu_zone_unselected.png" alt="" />
+            <span>Zone</span>
+          </button>
+          <button class="nav-item" id="homeTrackersTabBtn" type="button" aria-label="Trackers">
+            <img src="./assets/apk/ic_setting_mange.png" alt="" />
+            <span>Trackers</span>
+          </button>
+          <button class="nav-item" id="homeSettingsTabBtn" type="button" aria-label="Settings">
+            <img src="./assets/apk/ic_menu_setting_unselected.png" alt="" />
+            <span>Settings</span>
+          </button>
+        </nav>
+
+        <section class="home-sheet-layer" id="homeSheetLayer" hidden aria-label="Home dialogs">
+          <button class="home-sheet-backdrop" id="homeSheetBackdrop" type="button" aria-label="Close dialog"></button>
+
+          <article class="home-sheet map-layers-sheet" id="mapLayersSheet" hidden aria-label="Map Layers">
+            <div class="home-sheet-handle"></div>
+            <div class="home-sheet-head">
+              <h2>Map Layers</h2>
+              <button class="home-sheet-close" id="mapLayersCloseBtn" type="button" aria-label="Close map layers">×</button>
+            </div>
+            <div class="layer-options" role="list" aria-label="Map layer styles">
+              <button class="layer-option is-active" type="button" data-map-style="default" aria-label="Default map style">
+                <span class="layer-thumb layer-thumb-default" aria-hidden="true"></span>
+              </button>
+              <button class="layer-option" type="button" data-map-style="dark" aria-label="Dark map style">
+                <span class="layer-thumb layer-thumb-dark" aria-hidden="true"></span>
+              </button>
+              <button class="layer-option" type="button" data-map-style="satellite" aria-label="Satellite map style">
+                <span class="layer-thumb layer-thumb-satellite" aria-hidden="true"></span>
+              </button>
+            </div>
+          </article>
+
+          <article class="home-sheet connect-sheet" id="connectSheet" hidden aria-label="Connect with Friends">
+            <div class="home-sheet-handle"></div>
+            <div class="home-sheet-head">
+              <h2>Connect with Friends</h2>
+              <button class="home-sheet-close" id="connectCloseBtn" type="button" aria-label="Close connect dialog">×</button>
+            </div>
+            <section class="connect-body">
+              <div class="connect-default-state" id="connectDefaultState">
+                <div class="connect-copy-group">
+                  <h3>My Tracker Code</h3>
+                  <p>Share your code with the person you want to track.</p>
+                  <div class="tracker-code-card">
+                    <span class="tracker-code-text" id="trackerCodeText">wxh3cd</span>
+                    <div class="tracker-code-actions">
+                      <button class="tracker-code-btn" id="copyTrackerCodeBtn" type="button" aria-label="Copy tracker code">
+                        <img src="./assets/apk/ic_add_friend_copy.png" alt="" />
+                      </button>
+                      <button class="tracker-code-btn" id="shareTrackerCodeBtn" type="button" aria-label="Share tracker code">
+                        <img src="./assets/apk/ic_add_friend_share.png" alt="" />
+                      </button>
+                    </div>
+                  </div>
+                  <p class="connect-status" id="connectStatusText">Click here to share</p>
+                </div>
+
+                <div class="connect-divider">or</div>
+
+                <button class="connect-invite-btn" id="invitationCodeBtn" type="button">I have an invitation code</button>
+                <p class="connect-helper">
+                  To enable tracking,install this application on the target user's device.
+                  <button class="connect-inline-link" id="connectShareLinkBtn" type="button">Click here to share</button>
+                </p>
+                <button class="connect-how-btn" id="connectHowBtn" type="button">
+                  <span class="connect-how-icon">?</span>
+                  <span>How to use?</span>
+                </button>
+              </div>
+            </section>
+          </article>
+        </section>
+
+        <div class="onboarding-overlay" id="onboardingOverlay" aria-label="Guide overlay">
+          <button class="onboarding-dismiss" id="onboardingDismissBtn" type="button" aria-label="Close guide overlay">
+            <img class="coach-mask" src="./assets/apk/ic_guide_icon.png" alt="" />
+          </button>
+          <button class="coach-bubble coach-bubble-btn" id="coachBubbleBtn" type="button" aria-label="Open tutorial">
+            <img src="./assets/apk/ic_guide_icon.png" alt="" />
+            <span>Click to check how to use the app</span>
+          </button>
+        </div>
+
+        <section class="preflow" id="preFlow" hidden aria-label="Startup flow">
+          <article class="preflow-view is-active" data-preflow-view="loading">
+            <div class="preflow-loading-screen">
+              <div class="preflow-loading-hero">
+                <img class="preflow-loading-image" src="./assets/cold-start.png" alt="" />
+              </div>
+              <div class="preflow-loading-progress">
+                <div class="preflow-loading-track">
+                  <span class="preflow-loading-fill" id="preFlowLoadingFill"></span>
+                </div>
+                <span class="preflow-loading-percent" id="preFlowLoadingPercent">0%</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="preflow-view" data-preflow-view="language">
+            <div class="preflow-language-screen">
+              <header class="status-bar preflow-language-status" aria-hidden="true">
+                <div class="status-left">
+                  <img class="status-signal" src="./assets/status-signal.svg" alt="" />
+                  <span class="status-time">5:18</span>
+                </div>
+                <span class="status-battery"></span>
+              </header>
+
+
+              <header class="preflow-language-header">
+                <button class="preflow-language-back-btn" id="preFlowLanguageBackBtn" type="button" aria-label="Back" hidden></button>
+                <h1>Language</h1>
+                <button class="preflow-language-save-btn" id="preFlowLanguageContinueBtn" type="button">Save</button>
+              </header>
+
+              <div class="preflow-language-content">
+                <section class="preflow-language-grid" aria-label="Languages">
+                  <button class="preflow-language-chip is-active" data-preflow-language="English" type="button">
+                    <span>English</span>
+                    <span class="preflow-language-radio"></span>
+                  </button>
+                  <button class="preflow-language-chip" data-preflow-language="日本語" type="button">
+                    <span>日本語</span>
+                    <span class="preflow-language-radio"></span>
+                  </button>
+                  <button class="preflow-language-chip" data-preflow-language="简体中文" type="button">
+                    <span>简体中文</span>
+                    <span class="preflow-language-radio"></span>
+                  </button>
+                  <button class="preflow-language-chip" data-preflow-language="繁體中文" type="button">
+                    <span>繁體中文</span>
+                    <span class="preflow-language-radio"></span>
+                  </button>
+                  <button class="preflow-language-chip" data-preflow-language="한국인" type="button">
+                    <span>한국인</span>
+                    <span class="preflow-language-radio"></span>
+                  </button>
+                  <button class="preflow-language-chip" data-preflow-language="Dansk" type="button">
+                    <span>Dansk</span>
+                    <span class="preflow-language-radio"></span>
+                  </button>
+                  <button class="preflow-language-chip" data-preflow-language="한국인" type="button">
+                    <span>한국인</span>
+                    <span class="preflow-language-radio"></span>
+                  </button>
+                  <button class="preflow-language-chip" data-preflow-language="Dansk2" type="button">
+                    <span>Dansk</span>
+                    <span class="preflow-language-radio"></span>
+                  </button>
+                  <button class="preflow-language-chip" data-preflow-language="Deutsch" type="button">
+                    <span>Deutsch</span>
+                    <span class="preflow-language-radio"></span>
+                  </button>
+                  <button class="preflow-language-chip" data-preflow-language="Español" type="button">
+                    <span>Español</span>
+                    <span class="preflow-language-radio"></span>
+                  </button>
+                  <button class="preflow-language-chip" data-preflow-language="Suomi" type="button">
+                    <span>Suomi</span>
+                    <span class="preflow-language-radio"></span>
+                  </button>
+                  <button class="preflow-language-chip" data-preflow-language="Français" type="button">
+                    <span>Français</span>
+                    <span class="preflow-language-radio"></span>
+                  </button>
+                  <button class="preflow-language-chip" data-preflow-language="Italiano" type="button">
+                    <span>Italiano</span>
+                    <span class="preflow-language-radio"></span>
+                  </button>
+                  <button class="preflow-language-chip" data-preflow-language="Norsk" type="button">
+                    <span>Norsk</span>
+                    <span class="preflow-language-radio"></span>
+                  </button>
+                </section>
+
+                <section class="preflow-language-ad">
+                  <div class="preflow-language-ad-head">
+                    <span class="guide-ad-badge">Ad</span>
+                    <span class="guide-ad-info">i</span>
+                  </div>
+                  <div class="preflow-language-ad-copy">
+                    <img class="guide-ad-icon" src="./assets/ad-icon.svg" alt="" />
+                    <div class="guide-ad-text">
+                      <strong>Weather Forecast</strong>
+                      <div class="guide-ad-stars" aria-hidden="true">
+                        <img src="./assets/apk/ic_rating_select.png" alt="" />
+                        <img src="./assets/apk/ic_rating_select.png" alt="" />
+                        <img src="./assets/apk/ic_rating_select.png" alt="" />
+                        <img src="./assets/apk/ic_rating_select.png" alt="" />
+                        <img src="./assets/apk/ic_rating_select.png" alt="" />
+                      </div>
+                      <p>Provide detailed local forecast &amp; weather forecast world wide</p>
+                    </div>
+                  </div>
+                  <img class="guide-ad-banner" src="./assets/ad-banner.svg" alt="" />
+                  <button class="guide-ad-cta" type="button">Install</button>
+                </section>
+              </div>
+            </div>
+          </article>
+
+          <article class="preflow-view" data-preflow-view="device">
+            <div class="preflow-device-screen">
+              <header class="status-bar preflow-language-status" aria-hidden="true">
+                <div class="status-left">
+                  <img class="status-signal" src="./assets/status-signal.svg" alt="" />
+                  <span class="status-time">5:18</span>
+                </div>
+                <span class="status-battery"></span>
+              </header>
+
+              <div class="preflow-device-content">
+                <div class="preflow-device-avatar">Me</div>
+                <h1>Setup Your Device's Name</h1>
+                <input class="preflow-device-input" id="preFlowDeviceNameInput" type="text" value="SM-A2515" aria-label="Device name" />
+                <button class="preflow-device-continue" id="preFlowDeviceContinueBtn" type="button">Continue</button>
+              </div>
+
+              <section class="preflow-language-ad preflow-device-ad">
+                <div class="preflow-language-ad-head">
+                  <span class="guide-ad-badge">Ad</span>
+                  <span class="guide-ad-info">i</span>
+                </div>
+                <div class="preflow-language-ad-copy">
+                  <img class="guide-ad-icon" src="./assets/ad-icon.svg" alt="" />
+                  <div class="guide-ad-text">
+                    <strong>Weather Forecast</strong>
+                    <div class="guide-ad-stars" aria-hidden="true">
+                      <img src="./assets/apk/ic_rating_select.png" alt="" />
+                      <img src="./assets/apk/ic_rating_select.png" alt="" />
+                      <img src="./assets/apk/ic_rating_select.png" alt="" />
+                      <img src="./assets/apk/ic_rating_select.png" alt="" />
+                      <img src="./assets/apk/ic_rating_select.png" alt="" />
+                    </div>
+                    <p>Provide detailed local forecast &amp; weather forecast world wide</p>
+                  </div>
+                </div>
+                <img class="guide-ad-banner" src="./assets/ad-banner.svg" alt="" />
+                <button class="guide-ad-cta" type="button">Install</button>
+              </section>
+            </div>
+          </article>
+
+        </section>
+
+        <section class="phone-flow" id="phoneFlow" hidden aria-label="Phone number location flow">
+          <article class="phone-view phone-view-input is-active" data-phone-view="input">
+            <header class="phone-header">
+              <button class="phone-back-btn" id="phoneInputBackBtn" type="button" aria-label="Back"></button>
+              <h1>Phone Number Location</h1>
+            </header>
+            <section class="phone-form-panel">
+              <p class="phone-form-title">Enter a phone number to track</p>
+              <div class="phone-form-row">
+                <button class="phone-code-pill" id="countryCodeBtn" type="button">+86</button>
+                <input class="phone-value-pill" id="phoneNumberInput" type="tel" inputmode="numeric" value="131252365423" aria-label="Phone number" />
+              </div>
+              <div class="phone-form-row phone-form-actions">
+                <button class="phone-contact-icon" id="phoneContactBtn" type="button" aria-label="Contacts"></button>
+                <button class="phone-search-main" id="phoneSearchBtn" type="button">Search</button>
+              </div>
+              <div class="phone-note-card">
+                <p><strong>Notice:</strong>You need enter full of number to be able to find the exact country loaction.</p>
+                <p>For example:+86-123456789,</p>
+                <p class="phone-note-muted">*This content is intended for reference purposes only and its accuracy is not guaranteed.</p>
+              </div>
+            </section>
+            <section class="ad-panel">
+              <div class="ad-panel-head">
+                <span class="ad-mini-badge">Ad</span>
+                <span class="ad-mini-info">i</span>
+              </div>
+              <div class="ad-panel-copy">
+                <div class="ad-panel-icon"></div>
+                <div class="ad-panel-text">
+                  <strong>Weather Forecast</strong>
+                  <div class="ad-stars"><span></span><span></span><span></span><span></span><span></span></div>
+                  <p>Provide detailed local forecast &amp; weather forecast world wide</p>
+                </div>
+              </div>
+              <div class="ad-panel-image"></div>
+              <button class="ad-panel-cta" type="button">Install</button>
+            </section>
+          </article>
+
+          <article class="phone-view phone-view-invalid" data-phone-view="invalid">
+            <header class="phone-header">
+              <button class="phone-back-btn" id="phoneInvalidBackBtn" type="button" aria-label="Back"></button>
+              <h1>Phone Number Location</h1>
+            </header>
+            <section class="phone-form-panel">
+              <p class="phone-form-title">Enter a phone number to track</p>
+              <div class="phone-form-row">
+                <button class="phone-code-pill" id="countryCodeInvalidBtn" type="button">+868</button>
+                <input class="phone-value-pill" id="phoneNumberInvalidInput" type="tel" inputmode="numeric" value="131252365423" aria-label="Phone number invalid" />
+              </div>
+              <div class="phone-form-row phone-form-actions">
+                <button class="phone-contact-icon" id="phoneInvalidContactBtn" type="button" aria-label="Contacts"></button>
+                <button class="phone-search-main" id="phoneInvalidSearchBtn" type="button">Search</button>
+              </div>
+              <div class="phone-note-card">
+                <p><strong>Notice:</strong>You need enter full of number to be able to find the exact country loaction.</p>
+                <p>For example:+86-123456789,</p>
+                <p class="phone-note-muted">*This content is intended for reference purposes only and its accuracy is not guaranteed.</p>
+              </div>
+            </section>
+            <button class="invalid-toast" id="phoneToastBtn" type="button">
+              <span class="invalid-toast-logo"></span>
+              <span>Please input a valid phone number</span>
+            </button>
+            <section class="ad-panel">
+              <div class="ad-panel-head">
+                <span class="ad-mini-badge">Ad</span>
+                <span class="ad-mini-info">i</span>
+              </div>
+              <div class="ad-panel-copy">
+                <div class="ad-panel-icon"></div>
+                <div class="ad-panel-text">
+                  <strong>Weather Forecast</strong>
+                  <div class="ad-stars"><span></span><span></span><span></span><span></span><span></span></div>
+                  <p>Provide detailed local forecast &amp; weather forecast world wide</p>
+                </div>
+              </div>
+              <div class="ad-panel-image"></div>
+              <button class="ad-panel-cta" type="button">Install</button>
+            </section>
+          </article>
+
+          <article class="phone-view phone-view-searching" data-phone-view="searching">
+            <div class="phone-map-screen">
+              <button class="phone-map-back-btn" id="phoneSearchingBackBtn" type="button" aria-label="Back"></button>
+              <div class="phone-progress-card">
+                <h2>+86-123456789</h2>
+                <div class="phone-progress-state"><span class="phone-progress-pin"></span><span>Searching location</span></div>
+                <div class="phone-progress-bar"><span class="is-searching"></span></div>
+              </div>
+            </div>
+          </article>
+
+          <article class="phone-view phone-view-verified" data-phone-view="verified">
+            <div class="phone-map-screen">
+              <button class="phone-map-back-btn" id="phoneVerifiedBackBtn" type="button" aria-label="Back"></button>
+              <div class="phone-progress-card">
+                <h2>+86-123456789</h2>
+                <div class="phone-progress-state"><span class="phone-progress-pin"></span><span>Verified location</span></div>
+                <div class="phone-progress-bar"><span class="is-verified"></span></div>
+              </div>
+            </div>
+          </article>
+
+          <article class="phone-view phone-view-paywall" data-phone-view="paywall">
+            <div class="phone-map-screen phone-map-screen-sheet">
+              <button class="phone-map-back-btn" id="phonePaywallBackBtn" type="button" aria-label="Back"></button>
+              <div class="phone-progress-card">
+                <h2>+86-123456789</h2>
+                <div class="phone-progress-state"><span class="phone-progress-pin"></span><span>Verified location</span></div>
+                <div class="phone-progress-bar"><span class="is-verified"></span></div>
+              </div>
+              <section class="paywall-sheet">
+                <h3>Get Real-time Location of your Lover</h3>
+                <ul>
+                  <li>Phone number location</li>
+                  <li>Unlock 30 days of location history</li>
+                  <li>100% No Ads</li>
+                </ul>
+                <button class="plan-card plan-card-active" id="weeklyPlanBtn" type="button">
+                  <span class="plan-radio"></span>
+                  <span class="plan-copy"><strong>Weekly</strong><small>$2.99/week</small></span>
+                  <em>POPULAR</em>
+                </button>
+                <button class="plan-card" id="monthlyPlanBtn" type="button">
+                  <span class="plan-radio plan-radio-empty"></span>
+                  <span class="plan-copy"><strong>Monthly</strong><small>$9.99/month</small></span>
+                </button>
+                <button class="paywall-continue" id="phoneContinueBtn" type="button">Continue</button>
+                <p class="paywall-footer">Cancel Anytime</p>
+              </section>
+            </div>
+          </article>
+
+          <article class="phone-view phone-view-result" data-phone-view="result">
+            <div class="phone-map-screen phone-map-screen-result">
+              <button class="phone-map-back-btn" id="phoneResultBackBtn" type="button" aria-label="Back"></button>
+              <div class="result-map-control result-map-control-layers" aria-hidden="true">▰</div>
+              <div class="result-map-control result-map-control-target" aria-hidden="true">⊙</div>
+              <div class="result-marker"><span aria-hidden="true">▯</span></div>
+              <section class="result-sheet">
+                <div class="result-handle"></div>
+                <div class="result-meta" aria-label="Phone number details">
+                  <div class="result-meta-card" data-icon="▥"><span>Carrier</span><strong>Unknown</strong></div>
+                  <div class="result-meta-card" data-icon="◎"><span>Country</span><strong>United States</strong></div>
+                  <div class="result-meta-card" data-icon="⌖"><span>Region</span><strong>New York, NY</strong></div>
+                  <div class="result-meta-card" data-icon="◔"><span>Accuracy</span><strong>88%</strong></div>
+                </div>
+                <section class="result-invite">
+                  <span class="result-invite-icon">●</span>
+                  <div><strong>Want 100% accuracy?</strong><p>Invite <b>+12015550123</b> to install,<br />with code <em>eu5nu5</em> for<br /><a href="#" aria-label="real-time tracking">real-time tracking.</a></p></div>
+                </section>
+                <div class="result-share-wrap"><button class="result-share" id="phoneShareBtn" type="button"><span aria-hidden="true">⌯</span> Share Invitation</button></div>
+              </section>
+            </div>
+          </article>
+        </section>
+
+        <section class="guide-flow" id="guideFlow" hidden aria-label="How to use tutorial">
+          <article class="guide-view is-active" data-guide-view="page1">
+            <div class="guide-screen-inner">
+              <img class="guide-bg-map" src="./assets/map-overlay.svg" alt="" />
+              <div class="guide-topbar">
+                <div class="guide-dots" aria-hidden="true">
+                  <span class="is-active"></span>
+                  <span></span>
+                  <span></span>
+                </div>
+                <button class="guide-top-action" id="guideNextBtn" type="button">Next</button>
+              </div>
+
+              <section class="guide-stage guide-stage-family">
+                <div class="guide-phone-frame guide-phone-frame-family">
+                  <img class="guide-illustration" src="./assets/guide-1.png" alt="" />
+                  <div class="guide-page1-card">
+                    <div class="guide-page1-row">
+                      <span>Since: 12:19</span>
+                      <span class="guide-page-battery">
+                        <img src="./assets/apk/ic_battery_high.png" alt="" />
+                        <em>100%</em>
+                      </span>
+                    </div>
+                    <p>268 Paiwei Rd, Tai JiangQu, Fu Zhou Shi, Fu JianSheng, China, 350009</p>
+                  </div>
+                  <div class="guide-page1-sheet">
+                    <div class="guide-page-sheet-handle"></div>
+                    <div class="guide-page1-sheet-head">
+                      <div>
+                        <strong>SM-A716U</strong>
+                        <span>Last update:2025-09-28 09:29</span>
+                      </div>
+                      <div class="guide-page-distance">
+                        <label>Distance</label>
+                        <em>8m</em>
+                      </div>
+                    </div>
+                    <small>Today</small>
+                  </div>
+                </div>
+              </section>
+
+              <h2 class="guide-title guide-title-family">Locate Your Family and Friends</h2>
+
+              <section class="guide-ad-panel">
+                <div class="guide-ad-head">
+                  <span class="guide-ad-badge">Ad</span>
+                  <span class="guide-ad-info">i</span>
+                </div>
+                <div class="guide-ad-copy">
+                  <img class="guide-ad-icon" src="./assets/ad-icon.svg" alt="" />
+                  <div class="guide-ad-text">
+                    <strong>Weather Forecast</strong>
+                    <div class="guide-ad-stars" aria-hidden="true">
+                      <img src="./assets/apk/ic_rating_select.png" alt="" />
+                      <img src="./assets/apk/ic_rating_select.png" alt="" />
+                      <img src="./assets/apk/ic_rating_select.png" alt="" />
+                      <img src="./assets/apk/ic_rating_select.png" alt="" />
+                      <img src="./assets/apk/ic_rating_select.png" alt="" />
+                    </div>
+                    <p>Provide detailed local forecast &amp; weather forecast world wide</p>
+                  </div>
+                </div>
+                <img class="guide-ad-banner" src="./assets/ad-banner.svg" alt="" />
+                <button class="guide-ad-cta" type="button">Install</button>
+              </section>
+            </div>
+          </article>
+
+          <article class="guide-view" data-guide-view="page2">
+            <div class="guide-screen-inner">
+              <img class="guide-bg-map" src="./assets/map-overlay.svg" alt="" />
+              <div class="guide-topbar">
+                <div class="guide-dots" aria-hidden="true">
+                  <span></span>
+                  <span class="is-active"></span>
+                  <span></span>
+                </div>
+                <button class="guide-top-action" id="guideNextPageTwoBtn" type="button">Done</button>
+              </div>
+
+              <section class="guide-stage guide-stage-phone">
+                <div class="guide-phone-frame guide-phone-frame-phone">
+                  <img class="guide-illustration" src="./assets/guide-2.png" alt="" />
+                  <div class="guide-page2-result">
+                    <strong>(212)32515695112</strong>
+                    <span>Location Found</span>
+                  </div>
+                  <div class="guide-page2-sheet">
+                    <div class="guide-page-sheet-handle"></div>
+                    <p>Carrier:AT&amp;T</p>
+                    <p>Country:US</p>
+                  </div>
+                </div>
+              </section>
+
+              <h2 class="guide-title guide-title-phone">Find Phone Number Loaction</h2>
+
+              <section class="guide-ad-panel">
+                <div class="guide-ad-head">
+                  <span class="guide-ad-badge">Ad</span>
+                  <span class="guide-ad-info">i</span>
+                </div>
+                <div class="guide-ad-copy">
+                  <img class="guide-ad-icon" src="./assets/ad-icon.svg" alt="" />
+                  <div class="guide-ad-text">
+                    <strong>Weather Forecast</strong>
+                    <div class="guide-ad-stars" aria-hidden="true">
+                      <img src="./assets/apk/ic_rating_select.png" alt="" />
+                      <img src="./assets/apk/ic_rating_select.png" alt="" />
+                      <img src="./assets/apk/ic_rating_select.png" alt="" />
+                      <img src="./assets/apk/ic_rating_select.png" alt="" />
+                      <img src="./assets/apk/ic_rating_select.png" alt="" />
+                    </div>
+                    <p>Provide detailed local forecast &amp; weather forecast world wide</p>
+                  </div>
+                </div>
+                <img class="guide-ad-banner" src="./assets/ad-banner.svg" alt="" />
+                <button class="guide-ad-cta" type="button">Install</button>
+              </section>
+            </div>
+          </article>
+
+          <article class="guide-view" data-guide-view="page3">
+            <div class="guide-screen-inner">
+              <img class="guide-bg-map" src="./assets/map-overlay.svg" alt="" />
+              <div class="guide-topbar">
+                <div class="guide-dots" aria-hidden="true">
+                  <span></span>
+                  <span></span>
+                  <span class="is-active"></span>
+                </div>
+                <button class="guide-top-action guide-top-action-start" id="guideDoneBtn" type="button">Start</button>
+              </div>
+
+              <section class="guide-stage guide-stage-notice">
+                <div class="guide-phone-frame guide-phone-frame-notice">
+                  <img class="guide-illustration" src="./assets/guide-3.png" alt="" />
+                  <div class="guide-page3-notice guide-page3-notice-top">
+                    <span class="guide-page3-notice-icon guide-page3-notice-icon-school"></span>
+                    <div>
+                      <strong>Bobo exit <em>School</em></strong>
+                      <small>July 21,11:37</small>
+                    </div>
+                  </div>
+                  <div class="guide-page3-notice guide-page3-notice-bottom">
+                    <span class="guide-page3-notice-icon guide-page3-notice-icon-location"></span>
+                    <div>
+                      <strong>David enter <em>Hotel</em></strong>
+                      <small>July 21,11:37</small>
+                    </div>
+                  </div>
+                </div>
+              </section>
+
+              <h2 class="guide-title guide-title-notice">Turn on Notifications to Stay Updated</h2>
+
+              <section class="guide-ad-panel">
+                <div class="guide-ad-head">
+                  <span class="guide-ad-badge">Ad</span>
+                  <span class="guide-ad-info">i</span>
+                </div>
+                <div class="guide-ad-copy">
+                  <img class="guide-ad-icon" src="./assets/ad-icon.svg" alt="" />
+                  <div class="guide-ad-text">
+                    <strong>Weather Forecast</strong>
+                    <div class="guide-ad-stars" aria-hidden="true">
+                      <img src="./assets/apk/ic_rating_select.png" alt="" />
+                      <img src="./assets/apk/ic_rating_select.png" alt="" />
+                      <img src="./assets/apk/ic_rating_select.png" alt="" />
+                      <img src="./assets/apk/ic_rating_select.png" alt="" />
+                      <img src="./assets/apk/ic_rating_select.png" alt="" />
+                    </div>
+                    <p>Provide detailed local forecast &amp; weather forecast world wide</p>
+                  </div>
+                </div>
+                <img class="guide-ad-banner" src="./assets/ad-banner.svg" alt="" />
+                <button class="guide-ad-cta" type="button">Install</button>
+              </section>
+            </div>
+          </article>
+        </section>
+
+        <section class="connect-help-flow" id="connectHelpFlow" hidden aria-label="Connect help tutorial">
+          <article class="connect-help-screen">
+            <header class="connect-help-status" aria-hidden="true">
+              <div class="status-left">
+                <img class="status-signal" src="./assets/status-signal.svg" alt="" />
+                <span class="status-time">5:18</span>
+              </div>
+              <span class="status-battery"></span>
+            </header>
+
+            <div class="connect-help-header">
+              <button class="connect-help-back" id="connectHelpBackBtn" type="button" aria-label="Back">
+                <img src="./assets/apk/ic_back.png" alt="" />
+              </button>
+              <h1>How to use?</h1>
+            </div>
+
+            <div class="connect-help-list">
+              <button class="connect-help-card" id="trackOthersCardBtn" type="button" aria-label="Track others location">
+                <div class="connect-help-card-head">
+                  <h2>Track others location</h2>
+                  <img class="connect-help-chevron" src="./assets/apk/ic_how_use_arrow_right.png" alt="" />
+                </div>
+                <div class="connect-help-card-body">
+                  <p>Share your code with the person you want to track.</p>
+                  <img class="connect-help-illustration" src="./assets/apk/ic_how_use_location.png" alt="" />
+                </div>
+              </button>
+
+              <button class="connect-help-card" id="shareLocationCardBtn" type="button" aria-label="Share your location">
+                <div class="connect-help-card-head">
+                  <h2>Share your location</h2>
+                  <img class="connect-help-chevron" src="./assets/apk/ic_how_use_arrow_right.png" alt="" />
+                </div>
+                <div class="connect-help-card-body">
+                  <p>Enter your friends and family' scodes to share your location with them.</p>
+                  <img class="connect-help-illustration" src="./assets/apk/ic_how_use_phone.png" alt="" />
+                </div>
+              </button>
+            </div>
+
+            <section class="connect-help-ad">
+              <div class="connect-help-ad-head">
+                <span class="ad-mini-badge">Ad</span>
+                <img class="connect-help-info" src="./assets/apk/ic_guide_icon.png" alt="" />
+              </div>
+              <div class="connect-help-ad-copy">
+                <img class="connect-help-app-icon" src="./assets/apk/ic_launcher_round.webp" alt="" />
+                <div class="connect-help-ad-text">
+                  <strong>Weather Forecast</strong>
+                  <div class="connect-help-stars" aria-hidden="true">
+                    <img src="./assets/apk/ic_rating_select.png" alt="" />
+                    <img src="./assets/apk/ic_rating_select.png" alt="" />
+                    <img src="./assets/apk/ic_rating_select.png" alt="" />
+                    <img src="./assets/apk/ic_rating_select.png" alt="" />
+                    <img src="./assets/apk/ic_rating_select.png" alt="" />
+                  </div>
+                  <p>Provide detailed local forecast &amp; weather forecast world wide</p>
+                </div>
+              </div>
+              <img class="connect-help-ad-banner" src="./assets/ad-banner.svg" alt="" />
+              <button class="connect-help-install" type="button">Install</button>
+            </section>
+          </article>
+        </section>
+
+        <section class="connect-help-detail-flow" id="connectHelpDetailFlow" hidden aria-label="Connect help detail tutorial">
+          <article class="connect-help-detail-screen">
+            <header class="connect-help-status" aria-hidden="true">
+              <div class="status-left">
+                <img class="status-signal" src="./assets/status-signal.svg" alt="" />
+                <span class="status-time">5:18</span>
+              </div>
+              <span class="status-battery"></span>
+            </header>
+
+            <div class="connect-help-header connect-help-detail-header">
+              <button class="connect-help-back" id="connectHelpDetailBackBtn" type="button" aria-label="Back">
+                <img src="./assets/apk/ic_back.png" alt="" />
+              </button>
+              <h1 id="connectHelpDetailTitle">Track others location</h1>
+            </div>
+
+            <div class="connect-help-detail-body" id="connectHelpDetailBody">
+              <p class="connect-help-step-label" id="connectHelpStepLabel">Step 1:</p>
+              <p class="connect-help-step-copy" id="connectHelpStepCopy">On the loaction screen锛宑lick the 鈥?鈥漛utton</p>
+
+              <section class="connect-help-demo-stage" id="connectHelpDemoStage" data-demo="track-step-1" aria-label="Tutorial visual">
+                <div class="tutorial-phone-shell">
+                  <div class="tutorial-phone-screen">
+                    <div class="tutorial-mini-map"></div>
+                    <div class="tutorial-mini-plus"></div>
+                    <div class="tutorial-mini-chat tutorial-mini-chat-tk">Tk</div>
+                    <div class="tutorial-mini-chat tutorial-mini-chat-wa">WA</div>
+                    <div class="tutorial-mini-chat tutorial-mini-chat-ig">IG</div>
+                    <div class="tutorial-mini-card tutorial-code-card">
+                      <strong>My Tracker Code</strong>
+                      <div class="tutorial-code-row">
+                        <span>wxh3cd</span>
+                        <em></em>
+                      </div>
+                      <button type="button">I have an invitation code</button>
+                    </div>
+                    <div class="tutorial-mini-card tutorial-confirm-card">
+                      <strong>Someone wants to locate you for your safety. Please enter the code you received.</strong>
+                      <span>Enter the friend code you want to connect with to help you and your family stay safe.</span>
+                      <div class="tutorial-confirm-input">abodf</div>
+                      <button type="button">Confirm</button>
+                    </div>
+                    <div class="tutorial-mini-card tutorial-done-card">
+                      <strong>SM-A716U</strong>
+                      <span>268 Paiwei Rd, Tai JiangQu, Fu Zhou Shi, Fu JianSheng, China, 350009</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="tutorial-hand"></div>
+              </section>
+
+              <div class="connect-help-detail-footer">
+                <div class="connect-help-progress" id="connectHelpProgress" aria-hidden="true"></div>
+                <button class="connect-help-next-btn" id="connectHelpNextBtn" type="button">Next</button>
+              </div>
+            </div>
+
+          </article>
+        </section>
+
+        <section class="invitation-flow" id="invitationFlow" hidden aria-label="Invitation code flow">
+          <article class="invitation-screen">
+            <header class="connect-help-status" aria-hidden="true">
+              <div class="status-left">
+                <img class="status-signal" src="./assets/status-signal.svg" alt="" />
+                <span class="status-time">5:18</span>
+              </div>
+              <span class="status-battery"></span>
+            </header>
+
+            <div class="invitation-header">
+              <button class="connect-help-back" id="invitationBackBtn" type="button" aria-label="Back">
+                <img src="./assets/apk/ic_back.png" alt="" />
+              </button>
+            </div>
+
+            <section class="invitation-panel">
+              <p class="invitation-copy-strong">Someone wants to locate you for your safety. Please enter the code you received.</p>
+              <p class="invitation-copy-light">Enable notifications and allow access to your locationand motion activity for the app to run properly.</p>
+
+              <label class="invitation-input-shell" for="invitationInput">
+                <img class="invitation-input-icon" src="./assets/apk/ic_invitation_icon.png" alt="" />
+                <input class="invitation-input" id="invitationInput" type="text" inputmode="text" autocomplete="off" placeholder="Invitation Code" />
+              </label>
+
+              <button class="invitation-confirm-btn" id="invitationConfirmBtn" type="button" disabled>Confirm</button>
+            </section>
+
+            <section class="ad-panel invitation-ad-panel">
+              <div class="ad-panel-head">
+                <span class="ad-mini-badge">Ad</span>
+                <span class="ad-mini-info">i</span>
+              </div>
+              <div class="ad-panel-copy">
+                <div class="ad-panel-icon"></div>
+                <div class="ad-panel-text">
+                  <strong>Weather Forecast</strong>
+                  <div class="ad-stars"><span></span><span></span><span></span><span></span><span></span></div>
+                  <p>Provide detailed local forecast &amp; weather forecast world wide</p>
+                </div>
+              </div>
+              <div class="ad-panel-image"></div>
+              <button class="ad-panel-cta" type="button">Install</button>
+            </section>
+          </article>
+        </section>
+
+        <section class="sos-flow" id="sosFlow" hidden aria-label="SOS flow">
+          <article class="sos-screen sos-screen-signal" data-sos-view="signal">
+            <header class="status-bar sos-status-bar" aria-hidden="true">
+              <div class="status-left">
+                <img class="status-signal" src="./assets/status-signal.svg" alt="" />
+                <span class="status-time">5:18</span>
+              </div>
+              <span class="status-battery"></span>
+            </header>
+
+            <section class="sos-signal-copy">
+              <h1>SOS Signal</h1>
+              <p>Phone Tracker will notify all your friends who are tracking you.</p>
+            </section>
+
+            <div class="sos-countdown-disc" aria-live="polite">
+              <span id="sosCountdownValue">3</span>
+            </div>
+
+            <button class="sos-cancel-btn" id="sosCancelBtn" type="button">Cancel</button>
+          </article>
+
+          <article class="sos-screen sos-screen-overlay" data-sos-view="none">
+            <div class="sos-dim"></div>
+            <section class="sos-popup-card sos-popup-card-none">
+              <div class="sos-popup-close-row">
+                <button class="sos-popup-close" id="sosNoneCloseBtn" type="button" aria-label="Close">×</button>
+              </div>
+              <img class="sos-popup-art" src="./assets/apk/ic_sos_none.png" alt="" />
+              <h2>No one will receive your SOS signal</h2>
+              <button class="sos-gradient-btn" id="sosAddTrackerBtn" type="button">Add Tracker</button>
+            </section>
+
+          </article>
+
+          <article class="sos-screen sos-screen-overlay" data-sos-view="code">
+            <div class="sos-dim"></div>
+            <section class="sos-popup-card sos-popup-card-code">
+              <h2>Enter your Friend's Code</h2>
+              <p>Enter your friend's code to share your location with them.</p>
+
+              <label class="sos-code-shell" for="sosCodeInput">
+                <input class="sos-code-input" id="sosCodeInput" type="text" inputmode="text" autocomplete="off" placeholder="Enter Code" />
+              </label>
+
+              <div class="sos-code-actions">
+                <button class="sos-code-btn sos-code-btn-cancel" id="sosCodeCancelBtn" type="button">Cancel</button>
+                <button class="sos-code-btn sos-code-btn-confirm" id="sosCodeConfirmBtn" type="button">Confirm</button>
+              </div>
+            </section>
+          </article>
+
+          <article class="sos-screen sos-screen-overlay" data-sos-view="success">
+            <div class="sos-dim"></div>
+            <section class="sos-success-sheet">
+              <h2>SOS message has been sent successfully</h2>
+              <button class="sos-success-ok" id="sosSuccessOkBtn" type="button">OK</button>
+            </section>
+
+            <section class="ad-panel sos-ad-panel sos-ad-panel-success">
+              <div class="ad-panel-head">
+                <span class="ad-mini-badge">Ad</span>
+                <span class="ad-mini-info">i</span>
+              </div>
+              <div class="ad-panel-copy">
+                <div class="ad-panel-icon"></div>
+                <div class="ad-panel-text">
+                  <strong>Weather Forecast</strong>
+                  <div class="ad-stars"><span></span><span></span><span></span><span></span><span></span></div>
+                  <p>Provide detailed local forecast &amp; weather forecast world wide</p>
+                </div>
+              </div>
+              <div class="ad-panel-image"></div>
+              <button class="ad-panel-cta" type="button">Install</button>
+            </section>
+          </article>
+        </section>
+
+        <section class="settings-flow" id="settingsFlow" hidden aria-label="Settings">
+          <article class="settings-screen">
+            <header class="settings-status" aria-hidden="true">
+              <div class="status-left">
+                <img class="status-signal" src="./assets/status-signal.svg" alt="" />
+                <span class="status-time">5:18</span>
+              </div>
+              <span class="status-battery"></span>
+            </header>
+
+            <div class="settings-header">
+              <h1>Settings</h1>
+              <button class="settings-pro-pill" id="settingsPremiumBtn" type="button" aria-label="Pro">
+                <img src="./assets/apk/ic_setting_vip_icon.png" alt="" />
+                <span>PRO</span>
+              </button>
+            </div>
+
+            <div class="settings-scroll">
+              <button class="settings-permission-card" id="settingsPermissionCard" type="button" aria-label="Necessary Permissions">
+                <img class="settings-row-leading settings-permission-leading" src="./assets/apk/ic_setting_permission_icon.png" alt="" />
+                <span class="settings-permission-copy">
+                  <strong>Necessary Permissions</strong>
+                  <em>If the app is not working, please check and grant full permission</em>
+                </span>
+                <img class="settings-row-trailing settings-row-trailing-white" src="./assets/apk/ic_setting_arrorw_right_white.png" alt="" />
+              </button>
+
+              <p class="settings-section-title">Command</p>
+
+              <div class="settings-list">
+                <button class="settings-row settings-row-profile" id="settingsEditProfileBtn" type="button" aria-label="Edit Profile">
+                  <span class="settings-me-badge">Me</span>
+                  <span class="settings-row-label">Edit Profile</span>
+                  <img class="settings-row-trailing" src="./assets/apk/ic_setting_edit.png" alt="" />
+                </button>
+
+                <button class="settings-row" id="settingsPhoneLocationBtn" type="button" aria-label="Phonenumber location">
+                  <img class="settings-row-leading" src="./assets/apk/ic_setting_mange.png" alt="" />
+                  <span class="settings-row-label">Phonenumber location</span>
+                  <img class="settings-row-trailing" src="./assets/apk/ic_setting_arrorw_right_gray.png" alt="" />
+                </button>
+
+                <button class="settings-row" id="settingsHowToUseBtn" type="button" aria-label="How to use">
+                  <img class="settings-row-leading" src="./assets/apk/ic_setting_how.png" alt="" />
+                  <span class="settings-row-label">How to use?</span>
+                  <img class="settings-row-trailing" src="./assets/apk/ic_setting_arrorw_right_gray.png" alt="" />
+                </button>
+              </div>
+
+              <section class="settings-ad-card">
+                <div class="settings-ad-top">
+                  <span class="ad-mini-badge">Ad</span>
+                  <span class="ad-mini-info">i</span>
+                </div>
+                <div class="settings-ad-body">
+                  <img class="settings-ad-icon" src="./assets/ad-icon.svg" alt="" />
+                  <div class="settings-ad-copy">
+                    <strong>Weather Forecast</strong>
+                    <div class="settings-ad-stars">
+                      <img src="./assets/apk/ic_rating_select.png" alt="" />
+                      <img src="./assets/apk/ic_rating_select.png" alt="" />
+                      <img src="./assets/apk/ic_rating_select.png" alt="" />
+                      <img src="./assets/apk/ic_rating_select.png" alt="" />
+                      <img src="./assets/apk/ic_rating_select.png" alt="" />
+                    </div>
+                    <p>Provide detailed local forecast &amp; weather forecast world wide</p>
+                  </div>
+                  <img class="settings-ad-banner" src="./assets/ad-banner.svg" alt="" />
+                </div>
+                <button class="settings-ad-install" type="button">Install</button>
+              </section>
+
+              <p class="settings-section-title">About</p>
+
+              <div class="settings-list">
+                <button class="settings-row" id="settingsLanguageBtn" type="button" aria-label="Language">
+                  <img class="settings-row-leading" src="./assets/apk/ic_setting_language.png" alt="" />
+                  <span class="settings-row-label">Language</span>
+                  <img class="settings-row-trailing" src="./assets/apk/ic_setting_arrorw_right_gray.png" alt="" />
+                </button>
+
+                <button class="settings-row" id="settingsRateBtn" type="button" aria-label="Rate Me">
+                  <img class="settings-row-leading" src="./assets/apk/ic_setting_rate.png" alt="" />
+                  <span class="settings-row-label">Rate Me</span>
+                  <img class="settings-row-trailing" src="./assets/apk/ic_setting_arrorw_right_gray.png" alt="" />
+                </button>
+
+                <button class="settings-row" type="button" aria-label="Privacy Policy">
+                  <img class="settings-row-leading" src="./assets/apk/ic_setting_policy.png" alt="" />
+                  <span class="settings-row-label">Privacy Policy</span>
+                  <img class="settings-row-trailing" src="./assets/apk/ic_setting_arrorw_right_gray.png" alt="" />
+                </button>
+              </div>
+            </div>
+
+            <nav class="settings-bottom-nav" aria-label="Settings tabs">
+              <button class="nav-item" id="settingsLocationTabBtn" type="button" aria-label="Location">
+                <img src="./assets/apk/ic_menu_location_unselected.png" alt="" />
+                <span>Location</span>
+              </button>
+              <button class="nav-item" id="settingsZoneTabBtn" type="button" aria-label="Zone">
+                <img src="./assets/apk/ic_menu_zone_unselected.png" alt="" />
+                <span>Zone</span>
+              </button>
+              <button class="nav-item" id="settingsTrackersTabBtn" type="button" aria-label="Trackers">
+                <img src="./assets/apk/ic_setting_mange.png" alt="" />
+                <span>Trackers</span>
+              </button>
+              <button class="nav-item is-active" type="button" aria-label="Settings">
+                <img src="./assets/apk/ic_menu_setting_selected.png" alt="" />
+                <span>Settings</span>
+              </button>
+            </nav>
+          </article>
+        </section>
+
+        <section class="permissions-flow" id="permissionsFlow" hidden aria-label="Necessary Permissions">
+          <article class="permissions-screen" id="permissionsMainScreen">
+            <header class="settings-status" aria-hidden="true">
+              <div class="status-left">
+                <img class="status-signal" src="./assets/status-signal.svg" alt="" />
+                <span class="status-time">5:18</span>
+              </div>
+              <span class="status-battery"></span>
+            </header>
+
+            <header class="permissions-header">
+              <button class="permissions-back-btn" id="permissionsBackBtn" type="button" aria-label="Back"></button>
+            </header>
+
+            <div class="permissions-scroll">
+              <h1>Necessary Permissions</h1>
+              <p class="permissions-copy">
+                Enable notifications and allow access to your locationand motion activity for the app to run properly.
+              </p>
+
+              <div class="permissions-list">
+                <button class="permissions-item" id="permissionNotificationBtn" type="button" aria-label="Notification permission">
+                  <span class="permissions-item-icon"><img src="./assets/permission-notifications.png" alt="" /></span>
+                  <span class="permissions-item-copy">
+                    <strong>Notification</strong>
+                    <em>Used to you the lacation changes and receive their SOS signals.</em>
+                  </span>
+                  <span class="permissions-item-trailing"></span>
+                </button>
+
+                <button class="permissions-item" id="permissionLocationBtn" type="button" aria-label="Location permission">
+                  <span class="permissions-item-icon"><img src="./assets/permission-location.png" alt="" /></span>
+                  <span class="permissions-item-copy">
+                    <strong>Set to “Allow while using the app”</strong>
+                    <em>Show your location on the map and other users.</em>
+                  </span>
+                  <span class="permissions-item-trailing"></span>
+                </button>
+
+                <button class="permissions-item" id="permissionBackgroundBtn" type="button" aria-label="Background location permission">
+                  <span class="permissions-item-icon"><img src="./assets/permission-location.png" alt="" /></span>
+                  <span class="permissions-item-copy">
+                    <strong>Location-Allow all the time</strong>
+                    <em>This app collections location data to enable to share real time lacation even when the app is closed or not in use</em>
+                  </span>
+                  <span class="permissions-item-trailing"></span>
+                </button>
+
+                <button class="permissions-item" id="permissionBatteryBtn" type="button" aria-label="Battery optimization permission">
+                  <span class="permissions-item-icon"><img src="./assets/permission-battery.png" alt="" /></span>
+                  <span class="permissions-item-copy">
+                    <strong>Set to “Allow while using the app”</strong>
+                    <em>To avoid interruption and ensure updates,go to “Battery Optimization”,set the filter to “All”,find Phone Trcaker ,and turn it on.</em>
+                  </span>
+                  <span class="permissions-item-trailing"></span>
+                </button>
+              </div>
+
+              <button class="permissions-main-btn" id="permissionsGoSettingsBtn" type="button">Go to Settings</button>
+            </div>
+          </article>
+
+          <article class="permissions-settings-screen" id="permissionSettingsScreen" hidden>
+            <header class="settings-status" aria-hidden="true">
+              <div class="status-left">
+                <img class="status-signal" src="./assets/status-signal.svg" alt="" />
+                <span class="status-time">5:18</span>
+              </div>
+              <span class="status-battery"></span>
+            </header>
+
+            <header class="permissions-header">
+              <button class="permissions-back-btn" id="permissionSettingsBackBtn" type="button" aria-label="Back"></button>
+            </header>
+
+            <div class="permissions-settings-body">
+              <div class="permissions-settings-icon" id="permissionSettingsIcon"></div>
+              <h2 id="permissionSettingsTitle">Phone Tracker permission settings</h2>
+              <p id="permissionSettingsDescription">Open the corresponding system setting and complete the permission.</p>
+              <button class="permissions-settings-primary" id="permissionSettingsPrimaryBtn" type="button">Allow</button>
+              <button class="permissions-settings-secondary" id="permissionSettingsSecondaryBtn" type="button">Not now</button>
+            </div>
+          </article>
+
+          <div class="permissions-modal-layer" id="permissionsModalLayer" hidden>
+            <button class="permissions-modal-backdrop" id="permissionsModalBackdrop" type="button" aria-label="Close permission modal"></button>
+
+            <article class="permissions-hero-modal" id="permissionLocationModal" hidden aria-label="Location permission modal">
+              <button class="permissions-modal-close" id="permissionLocationCloseBtn" type="button" aria-label="Close"></button>
+              <img class="permissions-modal-hero" src="./assets/apk/ic_permission_dialog_icon.png" alt="" />
+              <h2>Phone Tracker needs your <span>Location permission</span> to work properly</h2>
+              <button class="permissions-modal-primary" id="permissionLocationGrantBtn" type="button">Find me</button>
+              <section class="ad-panel permissions-ad-panel">
+                <div class="ad-panel-head">
+                  <span class="ad-mini-badge">Ad</span>
+                  <span class="ad-mini-info">i</span>
+                </div>
+                <div class="ad-panel-copy">
+                  <div class="ad-panel-icon"></div>
+                  <div class="ad-panel-text">
+                    <strong>Weather Forecast</strong>
+                    <div class="ad-stars"><span></span><span></span><span></span><span></span><span></span></div>
+                    <p>Provide detailed local forecast &amp; weather forecast world wide</p>
+                  </div>
+                </div>
+                <div class="ad-panel-image"></div>
+                <button class="ad-panel-cta" type="button">Install</button>
+              </section>
+            </article>
+
+            <article class="permissions-hero-modal permissions-hero-modal-wide" id="permissionBackgroundModal" hidden aria-label="Background location permission modal">
+              <button class="permissions-modal-close" id="permissionBackgroundCloseBtn" type="button" aria-label="Close"></button>
+              <img class="permissions-modal-hero" src="./assets/apk/ic_permission_dialog_icon.png" alt="" />
+              <h2>Phone Tracker needs Location permission to be set as <span>“Allow all the time”</span></h2>
+              <ul class="permissions-modal-bullets">
+                <li>This app collects location data to enable to share real time location even when the app is closed or not inuse.</li>
+                <li>Go to”Permissions” → “Location” → Select “Always all the time”</li>
+              </ul>
+              <button class="permissions-modal-primary" id="permissionBackgroundGrantBtn" type="button">Grant Now</button>
+              <section class="ad-panel permissions-ad-panel">
+                <div class="ad-panel-head">
+                  <span class="ad-mini-badge">Ad</span>
+                  <span class="ad-mini-info">i</span>
+                </div>
+                <div class="ad-panel-copy">
+                  <div class="ad-panel-icon"></div>
+                  <div class="ad-panel-text">
+                    <strong>Weather Forecast</strong>
+                    <div class="ad-stars"><span></span><span></span><span></span><span></span><span></span></div>
+                    <p>Provide detailed local forecast &amp; weather forecast world wide</p>
+                  </div>
+                </div>
+                <div class="ad-panel-image"></div>
+                <button class="ad-panel-cta" type="button">Install</button>
+              </section>
+            </article>
+
+            <article class="permissions-system-dialog" id="permissionSystemDialog" hidden aria-label="System permission dialog">
+              <h2 id="permissionSystemDialogTitle">Allow Phone Tracker to send notifications?</h2>
+              <p id="permissionSystemDialogBody">You can receive SOS alerts and location updates from your family.</p>
+              <div class="permissions-system-actions">
+                <button class="permissions-system-btn permissions-system-btn-muted" id="permissionSystemCancelBtn" type="button">Don’t Allow</button>
+                <button class="permissions-system-btn permissions-system-btn-primary" id="permissionSystemAllowBtn" type="button">Allow</button>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section class="zone-flow" id="zoneFlow" hidden aria-label="Zone">
+          <article class="zone-view zone-view-list is-active" data-zone-view="list">
+            <header class="settings-status" aria-hidden="true">
+              <div class="status-left">
+                <img class="status-signal" src="./assets/status-signal.svg" alt="" />
+                <span class="status-time">5:18</span>
+              </div>
+              <span class="status-battery"></span>
+            </header>
+
+            <div class="zone-list-header">
+              <h1>Zone</h1>
+              <button class="settings-pro-pill" id="zonePremiumBtn" type="button" aria-label="Pro">
+                <img src="./assets/apk/ic_setting_vip_icon.png" alt="" />
+                <span>PRO</span>
+              </button>
+            </div>
+
+            <div class="zone-list-scroll">
+              <section class="zone-template-list" id="zoneList"></section>
+              <button class="zone-add-main-btn" id="zoneAddBtn" type="button">Add New Zone</button>
+            </div>
+
+            <nav class="settings-bottom-nav" aria-label="Zone tabs">
+              <button class="nav-item" id="zoneLocationTabBtn" type="button" aria-label="Location">
+                <img src="./assets/apk/ic_menu_location_unselected.png" alt="" />
+                <span>Location</span>
+              </button>
+              <button class="nav-item is-active" type="button" aria-label="Zone">
+                <img src="./assets/apk/ic_menu_zone_unselected.png" alt="" />
+                <span>Zone</span>
+              </button>
+              <button class="nav-item" id="zoneTrackersTabBtn" type="button" aria-label="Trackers">
+                <img src="./assets/apk/ic_setting_mange.png" alt="" />
+                <span>Trackers</span>
+              </button>
+              <button class="nav-item" id="zoneSettingsTabBtn" type="button" aria-label="Settings">
+                <img src="./assets/apk/ic_menu_setting_unselected.png" alt="" />
+                <span>Settings</span>
+              </button>
+            </nav>
+          </article>
+
+          <article class="zone-view zone-view-detail" id="zoneDetailView" data-zone-view="detail">
+            <img class="zone-map-layer zone-map-layer-back" src="./assets/map-base.svg" alt="" />
+            <img class="zone-map-layer zone-map-layer-front" src="./assets/map-overlay.svg" alt="" />
+
+            <header class="status-bar" aria-hidden="true">
+              <div class="status-left">
+                <img class="status-signal" src="./assets/status-signal.svg" alt="" />
+                <span class="status-time">5:18</span>
+              </div>
+              <span class="status-battery"></span>
+            </header>
+
+            <div class="zone-detail-topbar">
+              <button class="zone-editor-back" id="zoneDetailBackBtn" type="button" aria-label="Back">
+                <img src="./assets/apk/ic_back.png" alt="" />
+              </button>
+              <span class="zone-detail-topbar-title">Zone details</span>
+              <button class="zone-detail-save-btn" id="zoneDetailSaveBtn" type="button">Save</button>
+            </div>
+
+            <span class="zone-detail-pin" aria-hidden="true"></span>
+
+            <section class="zone-detail-sheet">
+              <span class="zone-sheet-handle" aria-hidden="true"></span>
+              <div class="zone-detail-heading">
+                <div>
+                  <h1 id="zoneDetailName">Custom1</h1>
+                </div>
+                <button class="zone-detail-edit-btn" id="zoneDetailEditBtn" type="button">Edit</button>
+              </div>
+              <p class="zone-detail-address" id="zoneDetailAddress">268 Paiwei Rd, Tai JiangQu, Fu Zhou Shi, Fu JianSheng, China, 350009</p>
+              <p class="zone-detail-tracking" id="zoneDetailTracking">Tracking off</p>
+              <div class="zone-detail-friend-card" id="zoneDetailFriendCard">
+                <span class="zone-detail-friend-chip" id="zoneDetailFriendChip">!</span>
+                <div class="zone-detail-friend-copy">
+                  <strong id="zoneDetailFriendName">Tracker unavailable</strong>
+                  <span id="zoneDetailFriendMeta">A tracking friend is required for this Zone</span>
+                </div>
+              </div>
+            </section>
+          </article>
+
+          <article class="zone-view zone-view-map" id="zoneMapSelectView" data-zone-view="mapselect">
+            <img class="zone-map-layer zone-map-layer-back" src="./assets/map-base.svg" alt="" />
+            <img class="zone-map-layer zone-map-layer-front" src="./assets/map-overlay.svg" alt="" />
+
+            <header class="status-bar" aria-hidden="true">
+              <div class="status-left">
+                <img class="status-signal" src="./assets/status-signal.svg" alt="" />
+                <span class="status-time">5:18</span>
+              </div>
+              <span class="status-battery"></span>
+            </header>
+
+            <header class="zone-editor-header">
+              <button class="zone-editor-back" id="zoneMapBackBtn" type="button" aria-label="Back">
+                <img src="./assets/apk/ic_back.png" alt="" />
+              </button>
+              <h1>New Zone</h1>
+              <button class="zone-editor-save" id="zoneMapSaveBtn" type="button">Save</button>
+            </header>
+
+            <span class="zone-map-range" id="zoneMapRangeCircle"></span>
+            <span class="zone-map-pin" id="zoneMapPin"></span>
+
+            <section class="zone-map-select-sheet">
+              <div class="zone-sheet-range-row">
+                <label class="zone-range-track" aria-label="Zone radius">
+                  <input class="zone-range-input" id="zoneRadiusRangeMap" type="range" min="100" max="1000" step="50" value="500" />
+                  <span class="zone-range-bar"></span>
+                  <span class="zone-range-fill" id="zoneRadiusFillMap"></span>
+                  <span class="zone-range-thumb" id="zoneRadiusThumbMap"></span>
+                </label>
+                <span class="zone-range-text" id="zoneRadiusTextMap">500m Zone</span>
+              </div>
+              <p class="zone-map-address" id="zoneMapAddressText">268 Paiwei Rd, Tai JiangQu, Fu Zhou Shi, Fu JianSheng, China, 350009</p>
+              <button class="zone-sheet-primary-btn" id="zoneSelectLocationBtn" type="button">Select this location</button>
+            </section>
+          </article>
+
+          <article class="zone-view zone-view-editor" id="zoneEditorView" data-zone-view="editor">
+            <img class="zone-map-layer zone-map-layer-back" src="./assets/map-base.svg" alt="" />
+            <img class="zone-map-layer zone-map-layer-front" src="./assets/map-overlay.svg" alt="" />
+
+            <header class="status-bar" aria-hidden="true">
+              <div class="status-left">
+                <img class="status-signal" src="./assets/status-signal.svg" alt="" />
+                <span class="status-time">5:18</span>
+              </div>
+              <span class="status-battery"></span>
+            </header>
+
+            <header class="zone-editor-header">
+              <button class="zone-editor-back" id="zoneEditorBackBtn" type="button" aria-label="Back">
+                <img src="./assets/apk/ic_back.png" alt="" />
+              </button>
+              <h1 id="zoneEditorTitle">New Zone</h1>
+              <button class="zone-editor-save" id="zoneEditorSaveBtn" type="button">Save</button>
+            </header>
+
+            <span class="zone-map-range zone-map-range-small" id="zoneEditorRangeCircle"></span>
+            <span class="zone-map-pin" id="zoneEditorPin"></span>
+
+            <section class="zone-editor-sheet">
+              <div class="zone-sheet-range-row">
+                <label class="zone-range-track" aria-label="Zone radius">
+                  <input class="zone-range-input" id="zoneRadiusRangeEditor" type="range" min="100" max="1000" step="50" value="500" />
+                  <span class="zone-range-bar"></span>
+                  <span class="zone-range-fill" id="zoneRadiusFillEditor"></span>
+                  <span class="zone-range-thumb" id="zoneRadiusThumbEditor"></span>
+                </label>
+                <span class="zone-range-text" id="zoneRadiusTextEditor">500m</span>
+              </div>
+
+              <p class="zone-field-label">Zone</p>
+              <div class="zone-editor-card">
+                <button class="zone-editor-row" id="zoneNameRowBtn" type="button">
+                  <span class="zone-row-leading zone-row-leading-zone"></span>
+                  <span class="zone-row-text" id="zoneNameValue">Custom2</span>
+                  <span class="zone-row-arrow"></span>
+                </button>
+                <button class="zone-editor-row zone-editor-row-address" id="zoneAddressRowBtn" type="button">
+                  <span class="zone-row-leading zone-row-leading-address"></span>
+                  <span class="zone-row-text zone-row-address-text" id="zoneEditorAddressText">268 Paiwei Rd, Tai JiangQu, Fu Zhou Shi, Fu JianSheng, China, 350009</span>
+                  <span class="zone-row-arrow"></span>
+                </button>
+              </div>
+
+              <button class="zone-tracking-row" id="zoneTrackingBtn" type="button">
+                <span class="zone-row-text">Tracking on</span>
+                <span class="zone-tracking-value" id="zoneTrackingValue">Not selected</span>
+                <span class="zone-row-arrow"></span>
+              </button>
+
+              <div class="zone-editor-friend-preview">
+                <span class="zone-detail-friend-chip" id="zoneEditorFriendChip">—</span>
+                <div class="zone-detail-friend-copy">
+                  <strong id="zoneEditorFriendName">No tracker selected</strong>
+                  <span id="zoneEditorFriendMeta">Choose a tracker for this zone</span>
+                </div>
+              </div>
+
+              <button class="zone-delete-link" id="zoneDeleteBtn" type="button" hidden>Delete</button>
+            </section>
+          </article>
+
+          <div class="zone-overlay" id="zoneNameOverlay" hidden>
+            <div class="zone-overlay-dim"></div>
+            <section class="zone-name-dialog">
+              <div class="zone-name-icon"></div>
+              <h2 id="zoneNameDialogTitle">Add your home</h2>
+              <input class="zone-name-input" id="zoneNameInput" type="text" value="Custom1" />
+              <div class="zone-dialog-actions">
+                <button class="zone-dialog-btn zone-dialog-btn-muted" id="zoneNameCancelBtn" type="button">Cancel</button>
+                <button class="zone-dialog-btn zone-dialog-btn-primary" id="zoneNameConfirmBtn" type="button">Confirm</button>
+              </div>
+            </section>
+          </div>
+
+          <div class="zone-overlay" id="zoneTrackerOverlay" hidden>
+            <div class="zone-overlay-dim"></div>
+            <section class="zone-tracker-sheet">
+              <div class="zone-sheet-handle"></div>
+              <h2>Tracking on</h2>
+              <div class="zone-tracker-list" id="zoneTrackerList"></div>
+              <div class="zone-dialog-actions zone-dialog-actions-sheet">
+                <button class="zone-dialog-btn zone-dialog-btn-muted" id="zoneTrackerCancelBtn" type="button">Cancel</button>
+                <button class="zone-dialog-btn zone-dialog-btn-primary" id="zoneTrackerConfirmBtn" type="button">Confirm</button>
+              </div>
+            </section>
+          </div>
+
+          <div class="zone-overlay" id="zoneDeleteOverlay" hidden>
+            <div class="zone-overlay-dim"></div>
+            <section class="zone-delete-dialog">
+              <h2>Delete Zone?</h2>
+              <p>This zone will be removed from your zone list and monitoring will stop.</p>
+              <div class="zone-dialog-actions">
+                <button class="zone-dialog-btn zone-dialog-btn-muted" id="zoneDeleteCancelBtn" type="button">Cancel</button>
+                <button class="zone-dialog-btn zone-dialog-btn-danger" id="zoneDeleteConfirmBtn" type="button">Delete</button>
+              </div>
+            </section>
+          </div>
+        </section>
+
+        <section class="rate-overlay" id="rateOverlay" hidden aria-label="Rate this app">
+          <button class="rate-overlay-backdrop" id="rateOverlayBackdrop" type="button" aria-label="Close rate popup"></button>
+          <article class="rate-popup">
+            <img class="rate-popup-hero" id="ratePopupHero" src="./assets/rate-nostar.png" alt="" />
+            <h2>Please give me five-star praise if you like it !</h2>
+            <p>We are always happy to improve your experience.</p>
+            <div class="rate-star-row" id="rateStarRow" aria-label="Rating stars">
+              <button class="rate-star-btn" data-rate-value="1" type="button" aria-label="1 star">★</button>
+              <button class="rate-star-btn" data-rate-value="2" type="button" aria-label="2 stars">★</button>
+              <button class="rate-star-btn" data-rate-value="3" type="button" aria-label="3 stars">★</button>
+              <button class="rate-star-btn" data-rate-value="4" type="button" aria-label="4 stars">★</button>
+              <button class="rate-star-btn" data-rate-value="5" type="button" aria-label="5 stars">★</button>
+            </div>
+            <button class="rate-store-btn" id="rateStoreBtn" type="button">Rate on Google Play Store</button>
+          </article>
+        </section>
+
+        <section class="edit-profile-flow" id="editProfileFlow" hidden aria-label="Edit Profile">
+          <article class="edit-profile-screen">
+            <header class="edit-profile-status" aria-hidden="true">
+              <div class="status-left">
+                <img class="status-signal" src="./assets/status-signal.svg" alt="" />
+                <span class="status-time">5:18</span>
+              </div>
+              <span class="status-battery"></span>
+            </header>
+
+            <header class="edit-profile-header">
+              <button class="edit-profile-back" id="editProfileBackBtn" type="button" aria-label="Back">
+                <img src="./assets/apk/ic_back.png" alt="" />
+              </button>
+              <h1>Edit Profile</h1>
+            </header>
+
+            <div class="edit-profile-body">
+              <section class="edit-profile-form-card">
+                <label class="edit-profile-field edit-profile-field-input" id="editProfileNameField" aria-label="Name">
+                  <span class="edit-profile-field-icon edit-profile-field-icon-name" aria-hidden="true"></span>
+                  <input class="edit-profile-field-input-box" id="editProfileNameValue" type="text" value="SM-A716U" autocomplete="off" spellcheck="false" />
+                </label>
+                <span class="edit-profile-divider"></span>
+
+                <button class="edit-profile-field" id="editProfileYearField" type="button" aria-label="Year of birth">
+                  <span class="edit-profile-field-icon edit-profile-field-icon-year" aria-hidden="true"></span>
+                  <span class="edit-profile-field-value" id="editProfileYearValue">2024</span>
+                </button>
+                <span class="edit-profile-divider"></span>
+
+                <button class="edit-profile-field" id="editProfileGenderField" type="button" aria-label="Gender">
+                  <span class="edit-profile-field-icon edit-profile-field-icon-gender" aria-hidden="true"></span>
+                  <span class="edit-profile-field-value" id="editProfileGenderValue">Female</span>
+                </button>
+                <span class="edit-profile-divider"></span>
+
+                <label class="edit-profile-field edit-profile-field-input" id="editProfileMobileField" aria-label="Your mobile number">
+                  <span class="edit-profile-field-icon edit-profile-field-icon-mobile" aria-hidden="true"></span>
+                  <input class="edit-profile-field-input-box" id="editProfileMobileValue" type="tel" inputmode="numeric" value="184562332548" autocomplete="off" spellcheck="false" />
+                </label>
+              </section>
+
+              <button class="edit-profile-save-btn" id="editProfileSaveBtn" type="button">Save</button>
+            </div>
+
+            <section class="ad-panel edit-profile-ad-panel">
+              <div class="ad-panel-head">
+                <span class="ad-mini-badge">Ad</span>
+                <span class="ad-mini-info">i</span>
+              </div>
+              <div class="ad-panel-copy">
+                <div class="ad-panel-icon"></div>
+                <div class="ad-panel-text">
+                  <strong>Weather Forecast</strong>
+                  <div class="ad-stars"><span></span><span></span><span></span><span></span><span></span></div>
+                  <p>Provide detailed local forecast &amp; weather forecast world wide</p>
+                </div>
+              </div>
+              <div class="ad-panel-image"></div>
+              <button class="ad-panel-cta" type="button">Install</button>
+            </section>
+
+            <div class="edit-profile-overlay" id="editProfileOverlay" hidden>
+              <div class="edit-profile-dim"></div>
+
+              <section class="edit-picker-sheet" id="editYearSheet" hidden aria-label="Year of birth">
+                <div class="edit-picker-handle"></div>
+                <h2>Year of birth</h2>
+                <div class="edit-picker-options" id="editYearOptions">
+                  <button class="edit-picker-option" type="button" data-year-option="2023">2023</button>
+                  <button class="edit-picker-option is-selected" type="button" data-year-option="2024">2024</button>
+                  <button class="edit-picker-option" type="button" data-year-option="2025">2025</button>
+                </div>
+                <button class="edit-picker-confirm" id="editYearConfirmBtn" type="button">OK</button>
+              </section>
+
+              <section class="edit-picker-sheet" id="editGenderSheet" hidden aria-label="Gender">
+                <div class="edit-picker-handle"></div>
+                <h2>Gender</h2>
+                <div class="edit-picker-options" id="editGenderOptions">
+                  <button class="edit-picker-option" type="button" data-gender-option="Male">Male</button>
+                  <button class="edit-picker-option is-selected" type="button" data-gender-option="Female">Female</button>
+                  <button class="edit-picker-option" type="button" data-gender-option="Rather not say">Rather not say</button>
+                </div>
+                <button class="edit-picker-confirm" id="editGenderConfirmBtn" type="button">OK</button>
+              </section>
+
+              <section class="android-keyboard" id="androidKeyboard" hidden aria-label="Android keyboard">
+                <div class="android-keyboard-top">
+                  <span class="android-keyboard-title" id="androidKeyboardTitle">Name</span>
+                  <button class="android-keyboard-done" id="androidKeyboardDoneBtn" type="button">Done</button>
+                </div>
+                <div class="android-keyboard-keys" id="androidKeyboardKeys"></div>
+              </section>
+            </div>
+          </article>
+        </section>
+
+        <section class="manage-tracker-flow" id="manageTrackerFlow" hidden aria-label="Trackers">
+          <article class="manage-tracker-screen">
+            <header class="manage-tracker-status" aria-hidden="true">
+              <div class="status-left">
+                <img class="status-signal" src="./assets/status-signal.svg" alt="" />
+                <span class="status-time">5:18</span>
+              </div>
+              <span class="status-battery"></span>
+            </header>
+
+            <header class="manage-tracker-header">
+              <button class="manage-tracker-back" id="manageTrackerBackBtn" type="button" aria-label="Back">
+                <img src="./assets/apk/ic_back.png" alt="" />
+              </button>
+              <h1>Trackers</h1>
+              <button class="manage-tracker-blacklist" id="manageTrackerBlacklistBtn" type="button" aria-label="Blacklist"></button>
+            </header>
+
+            <div class="manage-tracker-body">
+              <p class="manage-tracker-label">Tracking on</p>
+              <section class="manage-tracker-list" id="manageTrackerList"></section>
+            </div>
+
+            <section class="ad-panel manage-tracker-ad-panel">
+              <div class="ad-panel-head">
+                <span class="ad-mini-badge">Ad</span>
+                <span class="ad-mini-info">i</span>
+              </div>
+              <div class="ad-panel-copy">
+                <div class="ad-panel-icon"></div>
+                <div class="ad-panel-text">
+                  <strong>Weather Forecast</strong>
+                  <div class="ad-stars"><span></span><span></span><span></span><span></span><span></span></div>
+                  <p>Provide detailed local forecast &amp; weather forecast world wide</p>
+                </div>
+              </div>
+              <div class="ad-panel-image"></div>
+              <button class="ad-panel-cta" type="button">Install</button>
+            </section>
+
+            <div class="manage-tracker-overlay" id="manageTrackerOverlay" hidden>
+              <div class="manage-tracker-dim"></div>
+              <section class="manage-delete-dialog" id="manageDeleteDialog" aria-label="Delete Tracking">
+                <h2>Delete Tracking?</h2>
+                <p>This user will disappear from your Tracking list and you will lose their loaction information.</p>
+                <label class="manage-delete-block-option" for="manageTrackerBlockToggle">
+                  <input id="manageTrackerBlockToggle" type="checkbox" />
+                  <span class="manage-delete-block-radio" aria-hidden="true"></span>
+                  <span class="manage-delete-block-copy"><strong>Block this friend</strong><small>They will not be able to add you again until you unblock them.</small></span>
+                </label>
+                <div class="manage-delete-actions">
+                  <button class="manage-delete-cancel" id="manageTrackerCancelBtn" type="button">Cancel</button>
+                  <button class="manage-delete-confirm" id="manageTrackerDeleteBtn" type="button">Delete</button>
+                </div>
+                <section class="ad-panel manage-delete-ad-panel">
+                  <div class="ad-panel-head">
+                    <span class="ad-mini-badge">Ad</span>
+                    <span class="ad-mini-info">i</span>
+                  </div>
+                  <div class="ad-panel-copy">
+                    <div class="ad-panel-icon"></div>
+                    <div class="ad-panel-text">
+                      <strong>Weather Forecast</strong>
+                      <div class="ad-stars"><span></span><span></span><span></span><span></span><span></span></div>
+                      <p>Provide detailed local forecast &amp; weather forecast world wide</p>
+                    </div>
+                  </div>
+                  <div class="ad-panel-image"></div>
+                  <button class="ad-panel-cta" type="button">Install</button>
+                </section>
+              </section>
+            </div>
+
+            <div class="manage-tracker-edit-overlay" id="manageTrackerEditOverlay" hidden>
+              <div class="manage-tracker-dim"></div>
+              <section class="manage-tracker-edit-dialog" aria-label="Edit tracker">
+                <button class="manage-tracker-edit-close" id="manageTrackerEditCancelBtn" type="button" aria-label="Close">×</button>
+                <div class="manage-tracker-edit-heading">
+                  <span class="manage-tracker-edit-avatar" id="manageTrackerEditAvatar">SM</span>
+                  <div><h2 id="manageTrackerEditName">Tracker</h2><p>Friend settings</p></div>
+                </div>
+                <label class="manage-tracker-share-row">
+                  <span><strong>Share my location</strong><small>Allow this friend to see your location</small></span>
+                  <input id="manageTrackerShareToggle" type="checkbox" checked />
+                  <i aria-hidden="true"></i>
+                </label>
+                <div class="manage-tracker-edit-actions">
+                  <button class="manage-tracker-delete-btn" id="manageTrackerEditDeleteBtn" type="button">Delete friend</button>
+                </div>
+              </section>
+            </div>
+
+            <nav class="settings-bottom-nav manage-tracker-bottom-nav" aria-label="Tracker tabs">
+              <button class="nav-item" id="manageTrackersLocationTabBtn" type="button" aria-label="Location">
+                <img src="./assets/apk/ic_menu_location_unselected.png" alt="" />
+                <span>Location</span>
+              </button>
+              <button class="nav-item" id="manageTrackersZoneTabBtn" type="button" aria-label="Zone">
+                <img src="./assets/apk/ic_menu_zone_unselected.png" alt="" />
+                <span>Zone</span>
+              </button>
+              <button class="nav-item is-active" id="manageTrackersTabBtn" type="button" aria-label="Trackers">
+                <img src="./assets/apk/ic_setting_mange.png" alt="" />
+                <span>Trackers</span>
+              </button>
+              <button class="nav-item" id="manageTrackersSettingsTabBtn" type="button" aria-label="Settings">
+                <img src="./assets/apk/ic_menu_setting_unselected.png" alt="" />
+                <span>Settings</span>
+              </button>
+            </nav>
+          </article>
+          <article class="blacklist-screen" id="blacklistScreen" hidden>
+            <header class="manage-tracker-status" aria-hidden="true"><div class="status-left"><img class="status-signal" src="./assets/status-signal.svg" alt="" /><span class="status-time">5:18</span></div><span class="status-battery"></span></header>
+            <header class="manage-tracker-header">
+              <button class="manage-tracker-back" id="blacklistBackBtn" type="button" aria-label="Back"><img src="./assets/apk/ic_back.png" alt="" /></button>
+              <h1>Blacklist</h1>
+            </header>
+            <div class="blacklist-body"><section class="blacklist-list" id="blacklistList"></section></div>
+            <nav class="settings-bottom-nav manage-tracker-bottom-nav" aria-label="Tracker tabs">
+              <button class="nav-item" id="blacklistLocationTabBtn" type="button"><img src="./assets/apk/ic_menu_location_unselected.png" alt="" /><span>Location</span></button>
+              <button class="nav-item" id="blacklistZoneTabBtn" type="button"><img src="./assets/apk/ic_menu_zone_unselected.png" alt="" /><span>Zone</span></button>
+              <button class="nav-item is-active" id="blacklistTrackersTabBtn" type="button"><img src="./assets/apk/ic_setting_mange.png" alt="" /><span>Trackers</span></button>
+              <button class="nav-item" id="blacklistSettingsTabBtn" type="button"><img src="./assets/apk/ic_menu_setting_unselected.png" alt="" /><span>Settings</span></button>
+            </nav>
+          </article>
+        </section>
+
+        <section class="friend-detail-flow" id="friendDetailFlow" hidden aria-label="Friend detail">
+          <article class="friend-detail-screen">
+            <button class="friend-detail-back" id="friendDetailBackBtn" type="button" aria-label="Back"></button>
+            <button class="friend-detail-action" id="friendDetailActionBtn" type="button" aria-label="Action"></button>
+
+            <section class="friend-detail-sheet">
+              <div class="friend-detail-top">
+                <div>
+                  <h2 id="friendDetailName">SM-A716U</h2>
+                  <p>Last update:2025-09-28 08:29</p>
+                </div>
+                <div class="friend-detail-metrics">
+                  <span>100%</span>
+                  <em>8m</em>
+                </div>
+              </div>
+
+              <div class="friend-detail-address">
+                <span>Since: 12:19</span>
+                <p>268 Paiwei Rd, Tai JiangQu, Fu Zhou Shi, Fu JianSheng, China, 350009</p>
+              </div>
+
+              <div class="friend-detail-actions">
+                <button class="friend-detail-btn" id="friendDetailHistoryBtn" type="button">History</button>
+                <button class="friend-detail-btn friend-detail-btn-primary" id="friendDetailRouteBtn" type="button">Route</button>
+              </div>
+            </section>
+          </article>
+        </section>
+
+        <section class="history-flow" id="historyFlow" hidden aria-label="History activity">
+          <article class="history-screen">
+            <header class="history-header">
+              <button class="history-back" id="historyBackBtn" type="button" aria-label="Back"></button>
+              <h1 id="historyTitle">SM-A716U</h1>
+            </header>
+
+            <div class="history-date-row">
+              <button class="history-date-arrow" type="button" aria-label="Previous day">鈥?/button>
+              <span>Today</span>
+              <button class="history-date-arrow" type="button" aria-label="Next day">鈥?/button>
+            </div>
+
+            <div class="history-entry">
+              <span>1</span>
+              <div>
+                <p>Since: 12:19</p>
+                <p>268 Paiwei Rd, Tai JiangQu, Fu Zhou Shi, Fu JianSheng, China, 350009</p>
+              </div>
+            </div>
+
+            <button class="history-back-map" id="historyBackMapBtn" type="button">Back to Map</button>
+          </article>
+        </section>
+
+        <section class="route-flow" id="routeFlow" hidden aria-label="Route activity">
+          <article class="route-screen">
+            <button class="route-back" id="routeBackBtn" type="button" aria-label="Back"></button>
+            <button class="route-refresh" id="routeRefreshBtn" type="button" aria-label="History"></button>
+
+            <div class="route-map-markers">
+              <span class="route-marker route-marker-start">SM</span>
+              <span class="route-marker route-marker-mid">SM</span>
+            </div>
+
+            <section class="route-sheet">
+              <div class="route-day-row">
+                <button class="route-day-arrow" type="button" aria-label="Previous day">鈥?/button>
+                <span>Today</span>
+                <button class="route-day-arrow" type="button" aria-label="Next day">鈥?/button>
+              </div>
+              <div class="route-slider">
+                <span class="route-slider-track"></span>
+                <span class="route-slider-thumb"></span>
+                <button class="route-play" type="button" aria-label="Play route">鈻?/button>
+              </div>
+            </section>
+          </article>
+        </section>
+
+        <section class="premium-flow" id="premiumFlow" hidden aria-label="Premium subscription">
+          <article class="premium-screen">
+            <header class="status-bar premium-status" aria-hidden="true">
+              <div class="status-left">
+                <img class="status-signal" src="./assets/status-signal.svg" alt="" />
+                <span class="status-time">5:18</span>
+              </div>
+              <span class="status-battery"></span>
+            </header>
+
+            <button class="premium-close-btn" id="premiumCloseBtn" type="button" aria-label="Close premium page"></button>
+
+            <section class="premium-hero" aria-hidden="true">
+              <img class="premium-hero-image" src="./assets/premium-hero.png" alt="" />
+            </section>
+
+            <section class="paywall-sheet premium-sheet">
+              <h2>Get Real-time Location of your Lover</h2>
+              <ul class="premium-benefits">
+                <li>Phone number location</li>
+                <li>Unlock 30 days of location history</li>
+                <li>100% No Ads</li>
+              </ul>
+
+              <button class="plan-card premium-plan-card premium-plan-card-active" id="premiumWeeklyPlanBtn" type="button" aria-label="Weekly plan">
+                <span class="plan-radio premium-plan-radio"></span>
+                <span class="plan-copy premium-plan-copy"><strong>Weekly</strong><small>$2.99/week</small></span>
+                <em>POPULAR</em>
+              </button>
+
+              <button class="plan-card premium-plan-card" id="premiumMonthlyPlanBtn" type="button" aria-label="Monthly plan">
+                <span class="plan-radio premium-plan-radio premium-plan-radio-empty"></span>
+                <span class="plan-copy premium-plan-copy"><strong>Monthly</strong><small>$9.99/month</small></span>
+              </button>
+
+              <button class="paywall-continue premium-continue-btn" id="premiumContinueBtn" type="button">
+                <span>Continue</span>
+                <img src="./assets/apk/ic_home_right_arrow.png" alt="" />
+              </button>
+
+              <div class="premium-cancel-anytime">
+                <span class="premium-cancel-icon"></span>
+                <span>Cancel Anytime</span>
+              </div>
+
+              <div class="premium-links">
+                <button class="premium-link-btn" id="premiumPrivacyBtn" type="button">Privacy Policy</button>
+                <span>|</span>
+                <button class="premium-link-btn" id="premiumRefundBtn" type="button">Cancel&amp; Refund</button>
+              </div>
+            </section>
+          </article>
+        </section>
+
+        <div class="app-toast" id="appToast" hidden aria-live="polite">
+          <div class="app-toast-icon-wrap">
+            <img class="app-toast-icon" src="./assets/apk/ic_permission_notify.png" alt="" />
+          </div>
+          <p class="app-toast-message" id="appToastMessage">Connect with your family successfully</p>
+        </div>
+      </section>
+    </main>
+
+    <script src="./app.js?v=20261026-capture-blacklist-filled"></script>
+    <script src="https://mcp.figma.com/mcp/html-to-design/capture.js" async></script>
+  </body>
+</html>
+
