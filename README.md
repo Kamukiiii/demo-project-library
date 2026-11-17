@@ -8,5 +8,6 @@
 | [定位1](./定位1/) | 原 `location1` 静态交互 Demo | 进入 `定位1` 后运行 `python -m http.server 3003 --bind 127.0.0.1`，打开 `http://127.0.0.1:3003/` |
 | [定位2](./定位2/) | 原 `定位0303` 项目 | 进入 `定位2` 后运行 `npm ci`、`npm run dev`，打开 `http://localhost:3000/` |
 | [定位3](./定位3/) | 原 `定位0303-副本` 项目 | 进入 `定位3` 后运行 `npm ci`、`npm run dev`，打开 `http://localhost:3000/` |
+| [Android-血压](./Android-血压/) | 原 `BloodPressure_new` 交互 Demo | 进入 `Android-血压` 后运行 `npm ci`、`npm run dev`，打开 `http://localhost:3002/` |
 
 各 Demo 的详细说明见对应文件夹中的 README。
