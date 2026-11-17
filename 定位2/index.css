@@ -1,0 +1,22 @@
+/* CyanLocate App Styles */
+
+/* Base styles are already in index.html */
+/* This file is for additional custom styles */
+
+@keyframes notification-shake {
+  0%, 42%, 100% { transform: rotate(0deg); }
+  46% { transform: rotate(-12deg); }
+  50% { transform: rotate(10deg); }
+  54% { transform: rotate(-8deg); }
+  58% { transform: rotate(5deg); }
+  62% { transform: rotate(0deg); }
+}
+
+.notification-shake {
+  animation: notification-shake 2.4s ease-in-out infinite;
+  transform-origin: 50% 12%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .notification-shake { animation: none; }
+}

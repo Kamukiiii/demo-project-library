@@ -1,0 +1,9 @@
+{
+  "name": "Locate - Smart Tracker",
+  "description": "A stylish, cyan-blue themed real-time location tracker featuring Gemini-powered location safety insights and friend monitoring.",
+  "requestFramePermissions": [
+    "camera",
+    "microphone",
+    "geolocation"
+  ]
+}

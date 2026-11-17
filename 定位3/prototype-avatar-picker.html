@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>头像选择弹窗原型</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            background: linear-gradient(135deg, #fdf4ff 0%, #f3e8ff 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        
+        /* 手机容器 */
+        .phone-container {
+            width: 375px;
+            height: 812px;
+            background: #ffffff;
+            border-radius: 40px;
+            box-shadow: 0 25px 80px rgba(107, 78, 230, 0.15), 0 10px 30px rgba(0, 0, 0, 0.08);
+            overflow: hidden;
+            position: relative;
+        }
+        
+        /* 状态栏 */
+        .status-bar {
+            height: 44px;
+            background: #ffffff;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 24px;
+            font-size: 14px;
+            font-weight: 600;
+            color: #1a1a1a;
+        }
+        
+        /* 页面内容 */
+        .page-content {
+            height: calc(100% - 44px);
+            background: linear-gradient(180deg, #fdf4ff 0%, #ffffff 40%);
+            padding: 32px 24px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        /* 背景装饰 */
+        .bg-decoration {
+            position: absolute;
+            top: -60px;
+            left: -60px;
+            width: 200px;
+            height: 200px;
+            background: radial-gradient(circle, rgba(168, 85, 247, 0.12) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+        
+        .bg-decoration-2 {
+            position: absolute;
+            top: 80px;
+            right: -40px;
+            width: 160px;
+            height: 160px;
+            background: radial-gradient(circle, rgba(236, 72, 153, 0.1) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+        
+        /* 标题区域 */
+        .header {
+            position: relative;
+            z-index: 1;
+            margin-bottom: 40px;
+        }
+        
+        .header h1 {
+            font-size: 32px;
+            font-weight: 900;
+            color: #1a1a1a;
+            margin-bottom: 12px;
+            letter-spacing: -0.5px;
+        }
+        
+        .header p {
+            font-size: 15px;
+            color: #6b7280;
+            line-height: 1.5;
+            font-weight: 500;
+        }
+        
+        /* 头像预览区域 */
+        .avatar-preview {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin-bottom: 40px;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .avatar-container {
+            position: relative;
+            width: 140px;
+            height: 140px;
+            margin-bottom: 16px;
+        }
+        
+        .avatar-main {
+            width: 140px;
+            height: 140px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #a855f7 0%, #ec4899 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 6px solid #ffffff;
+            box-shadow: 0 12px 40px rgba(168, 85, 247, 0.25);
+            overflow: hidden;
+        }
+        
+        .avatar-main span {
+            font-size: 64px;
+            font-weight: 700;
+            color: #ffffff;
+        }
+        
+        /* 相机按钮 */
+        .camera-btn {
+            position: absolute;
+            bottom: 4px;
+            right: 4px;
+            width: 40px;
+            height: 40px;
+            background: #1f2937;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 3px solid #ffffff;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+        
+        .camera-btn:active {
+            transform: scale(0.92);
+        }
+        
+        .camera-btn svg {
+            width: 20px;
+            height: 20px;
+            fill: #ffffff;
+        }
+        
+        /* 头像选择列表 */
+        .avatar-list {
+            position: relative;
+            z-index: 1;
+            margin-bottom: 40px;
+        }
+        
+        .avatar-list-scroll {
+            display: flex;
+            gap: 16px;
+            overflow-x: auto;
+            padding: 8px 4px;
+            scrollbar-width: none;
+        }
+        
+        .avatar-list-scroll::-webkit-scrollbar {
+            display: none;
+        }
+        
+        .avatar-option {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+            transition: transform 0.2s;
+            flex-shrink: 0;
+        }
+        
+        .avatar-option:active {
+            transform: scale(0.95);
+        }
+        
+        .avatar-option-circle {
+            width: 64px;
+            height: 64px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 4px solid #ffffff;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+            transition: all 0.2s;
+        }
+        
+        .avatar-option.active .avatar-option-circle {
+            border-color: #7c3aed;
+            box-shadow: 0 4px 20px rgba(124, 58, 237, 0.3);
+            transform: scale(1.08);
+        }
+        
+        .avatar-option span {
+            font-size: 32px;
+        }
+        
+        .avatar-option-label {
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: #9ca3af;
+            transition: color 0.2s;
+        }
+        
+        .avatar-option.active .avatar-option-label {
+            color: #7c3aed;
+        }
+        
+        /* 输入框 */
+        .input-group {
+            position: relative;
+            z-index: 1;
+            margin-bottom: 32px;
+        }
+        
+        .input-label {
+            font-size: 12px;
+            font-weight: 700;
+            color: #9ca3af;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 12px;
+            display: block;
+            margin-left: 4px;
+        }
+        
+        .input-field {
+            width: 100%;
+            height: 64px;
+            background: #ffffff;
+            border: 2px solid #f3f4f6;
+            border-radius: 20px;
+            padding: 0 24px;
+            font-size: 20px;
+            font-weight: 700;
+            color: #1a1a1a;
+            outline: none;
+            transition: all 0.2s;
+        }
+        
+        .input-field:focus {
+            border-color: #a855f7;
+            box-shadow: 0 0 0 4px rgba(168, 85, 247, 0.1);
+        }
+        
+        .input-field::placeholder {
+            color: #d1d5db;
+        }
+        
+        /* 继续按钮 */
+        .continue-btn {
+            position: relative;
+            z-index: 1;
+            width: 100%;
+            height: 60px;
+            background: linear-gradient(135deg, #9333ea 0%, #ec4899 100%);
+            border: none;
+            border-radius: 30px;
+            color: #ffffff;
+            font-size: 17px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            cursor: pointer;
+            box-shadow: 0 8px 24px rgba(147, 51, 234, 0.3);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        
+        .continue-btn:active {
+            transform: scale(0.98);
+            box-shadow: 0 4px 16px rgba(147, 51, 234, 0.25);
+        }
+        
+        .continue-btn svg {
+            width: 20px;
+            height: 20px;
+        }
+        
+        /* 底部弹窗遮罩 */
+        .modal-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.5);
+            display: flex;
+            align-items: flex-end;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s;
+            z-index: 100;
+        }
+        
+        .modal-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+        
+        /* 底部弹窗 */
+        .bottom-sheet {
+            width: 100%;
+            background: #ffffff;
+            border-radius: 24px 24px 0 0;
+            padding: 20px 0 32px;
+            transform: translateY(100%);
+            transition: transform 0.3s cubic-bezier(0.32, 0.72, 0, 1);
+        }
+        
+        .modal-overlay.active .bottom-sheet {
+            transform: translateY(0);
+        }
+        
+        /* 拖动指示条 */
+        .drag-handle {
+            width: 40px;
+            height: 4px;
+            background: #e5e7eb;
+            border-radius: 2px;
+            margin: 0 auto 24px;
+        }
+        
+        /* 弹窗标题 */
+        .sheet-title {
+            font-size: 18px;
+            font-weight: 700;
+            color: #1a1a1a;
+            text-align: center;
+            margin-bottom: 24px;
+            padding: 0 24px;
+        }
+        
+        /* 选项列表 */
+        .sheet-options {
+            padding: 0 24px;
+        }
+        
+        .sheet-option {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            padding: 20px 24px;
+            margin-bottom: 12px;
+            background: #f9fafb;
+            border-radius: 16px;
+            cursor: pointer;
+            transition: all 0.2s;
+            border: 2px solid transparent;
+        }
+        
+        .sheet-option:last-child {
+            margin-bottom: 0;
+        }
+        
+        .sheet-option:active {
+            background: #f3f4f6;
+            transform: scale(0.98);
+        }
+        
+        .sheet-option-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+        
+        .sheet-option-icon.blue {
+            background: linear-gradient(135deg, #9333ea 0%, #a855f7 100%);
+        }
+        
+        .sheet-option-icon.cyan {
+            background: linear-gradient(135deg, #ec4899 0%, #f472b6 100%);
+        }
+        
+        .sheet-option-icon svg {
+            width: 24px;
+            height: 24px;
+            fill: #ffffff;
+        }
+        
+        .sheet-option-text {
+            flex: 1;
+        }
+        
+        .sheet-option-title {
+            font-size: 16px;
+            font-weight: 700;
+            color: #1a1a1a;
+            margin-bottom: 4px;
+        }
+        
+        .sheet-option-desc {
+            font-size: 13px;
+            color: #9ca3af;
+            font-weight: 500;
+        }
+        
+        .sheet-option-arrow {
+            width: 24px;
+            height: 24px;
+            color: #d1d5db;
+        }
+        
+        /* 取消按钮 */
+        .sheet-cancel {
+            margin: 16px 24px 0;
+            padding: 16px;
+            text-align: center;
+            font-size: 16px;
+            font-weight: 700;
+            color: #6b7280;
+            background: #f3f4f6;
+            border-radius: 14px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        
+        .sheet-cancel:active {
+            background: #e5e7eb;
+        }
+        
+        /* 提示文字 */
+        .hint-text {
+            text-align: center;
+            font-size: 12px;
+            color: #9ca3af;
+            margin-top: 16px;
+            padding: 0 24px;
+        }
+    </style>
+</head>
+<body>
+    <div class="phone-container">
+        <!-- 状态栏 -->
+        <div class="status-bar">
+            <span>9:41</span>
+            <span>5G</span>
+        </div>
+        
+        <!-- 页面内容 -->
+        <div class="page-content">
+            <!-- 背景装饰 -->
+            <div class="bg-decoration"></div>
+            <div class="bg-decoration-2"></div>
+            
+            <!-- 标题 -->
+            <div class="header">
+                <h1>Device Setup</h1>
+                <p>Choose an avatar and enter your device name.</p>
+            </div>
+            
+            <!-- 头像预览 -->
+            <div class="avatar-preview">
+                <div class="avatar-container">
+                    <div class="avatar-main">
+                        <span>S</span>
+                    </div>
+                    <!-- 相机按钮 -->
+                    <div class="camera-btn" onclick="openModal()">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M12 15.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7z"/>
+                            <path d="M20 6h-2.5l-1.5-2h-7L7.5 6H5c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h15c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2zm-10 13c-3.31 0-6-2.69-6-6s2.69-6 6-6 6 2.69 6 6-2.69 6-6 6z"/>
+                        </svg>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 头像选择列表 -->
+            <div class="avatar-list">
+                <div class="avatar-list-scroll">
+                    <div class="avatar-option active">
+                        <div class="avatar-option-circle" style="background: linear-gradient(135deg, #a855f7 0%, #ec4899 100%);">
+                            <span style="font-size: 28px; color: #ffffff; font-weight: 700;">S</span>
+                        </div>
+                        <span class="avatar-option-label">Default</span>
+                    </div>
+                    <div class="avatar-option">
+                        <div class="avatar-option-circle" style="background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%);">
+                            <span style="font-size: 28px;">👨🏻</span>
+                        </div>
+                        <span class="avatar-option-label">Dad</span>
+                    </div>
+                    <div class="avatar-option">
+                        <div class="avatar-option-circle" style="background: linear-gradient(135deg, #ec4899 0%, #e11d48 100%);">
+                            <span style="font-size: 28px;">👩🏻</span>
+                        </div>
+                        <span class="avatar-option-label">Mom</span>
+                    </div>
+                    <div class="avatar-option">
+                        <div class="avatar-option-circle" style="background: linear-gradient(135deg, #475569 0%, #1e293b 100%);">
+                            <span style="font-size: 28px;">👴🏻</span>
+                        </div>
+                        <span class="avatar-option-label">Grandpa</span>
+                    </div>
+                    <div class="avatar-option">
+                        <div class="avatar-option-circle" style="background: linear-gradient(135deg, #f59e0b 0%, #ea580c 100%);">
+                            <span style="font-size: 28px;">👵🏻</span>
+                        </div>
+                        <span class="avatar-option-label">Grandma</span>
+                    </div>
+                    <div class="avatar-option">
+                        <div class="avatar-option-circle" style="background: linear-gradient(135deg, #14b8a6 0%, #059669 100%);">
+                            <span style="font-size: 28px;">👦🏻</span>
+                        </div>
+                        <span class="avatar-option-label">Boy</span>
+                    </div>
+                    <div class="avatar-option">
+                        <div class="avatar-option-circle" style="background: linear-gradient(135deg, #d946ef 0%, #9333ea 100%);">
+                            <span style="font-size: 28px;">👧🏻</span>
+                        </div>
+                        <span class="avatar-option-label">Girl</span>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 输入框 -->
+            <div class="input-group">
+                <label class="input-label">Device Name</label>
+                <input type="text" class="input-field" placeholder="e.g. My Phone" value="SM-A536U1">
+            </div>
+            
+            <!-- 继续按钮 -->
+            <button class="continue-btn">
+                <span>Continue</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="5" y1="12" x2="19" y2="12"></line>
+                    <polyline points="12 5 19 12 12 19"></polyline>
+                </svg>
+            </button>
+        </div>
+        
+        <!-- 底部弹窗 -->
+        <div class="modal-overlay" id="modalOverlay" onclick="closeModal(event)">
+            <div class="bottom-sheet" onclick="event.stopPropagation()">
+                <!-- 拖动指示条 -->
+                <div class="drag-handle"></div>
+                
+                <!-- 标题 -->
+                <div class="sheet-title">选择头像来源</div>
+                
+                <!-- 选项列表 -->
+                <div class="sheet-options">
+                    <div class="sheet-option">
+                        <div class="sheet-option-icon blue">
+                            <svg viewBox="0 0 24 24">
+                                <path d="M21 19V5c0-1.1-.9-2-2-2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2zM8.5 13.5l2.5 3.01L14.5 12l4.5 6H5l3.5-4.5z"/>
+                            </svg>
+                        </div>
+                        <div class="sheet-option-text">
+                            <div class="sheet-option-title">从相册选取</div>
+                            <div class="sheet-option-desc">选择相册中的照片作为头像</div>
+                        </div>
+                        <svg class="sheet-option-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="9 18 15 12 9 6"></polyline>
+                        </svg>
+                    </div>
+                    
+                    <div class="sheet-option">
+                        <div class="sheet-option-icon cyan">
+                            <svg viewBox="0 0 24 24">
+                                <path d="M12 15.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7z"/>
+                                <path d="M20 6h-2.5l-1.5-2h-7L7.5 6H5c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h15c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2zm-10 13c-3.31 0-6-2.69-6-6s2.69-6 6-6 6 2.69 6 6-2.69 6-6 6z"/>
+                            </svg>
+                        </div>
+                        <div class="sheet-option-text">
+                            <div class="sheet-option-title">直接拍照</div>
+                            <div class="sheet-option-desc">使用相机拍摄新照片</div>
+                        </div>
+                        <svg class="sheet-option-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="9 18 15 12 9 6"></polyline>
+                        </svg>
+                    </div>
+                </div>
+                
+                <!-- 取消按钮 -->
+                <div class="sheet-cancel" onclick="closeModal()">取消</div>
+                
+                <!-- 提示文字 -->
+                <div class="hint-text">选择图片后将自动裁剪为正方形</div>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        function openModal() {
+            document.getElementById('modalOverlay').classList.add('active');
+        }
+        
+        function closeModal(event) {
+            if (!event || event.target.id === 'modalOverlay') {
+                document.getElementById('modalOverlay').classList.remove('active');
+            }
+        }
+        
+        // 头像选项点击效果
+        document.querySelectorAll('.avatar-option').forEach(option => {
+            option.addEventListener('click', function() {
+                document.querySelectorAll('.avatar-option').forEach(o => o.classList.remove('active'));
+                this.classList.add('active');
+            });
+        });
+    </script>
+</body>
+</html>
